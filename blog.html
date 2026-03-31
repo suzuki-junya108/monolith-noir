@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ── The Reading Room ── */
+
+    .mn-blog-header {
+      padding: var(--sp-7) var(--sp-5) var(--sp-5);
+      background: var(--surface-container-lowest);
+    }
+
+    .mn-blog-header__index {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      margin-bottom: var(--sp-3);
+    }
+
+    .mn-blog-header__title {
+      font-size: var(--t-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      max-width: 800px;
+    }
+
+    .mn-blog-header__meta {
+      display: flex;
+      gap: var(--sp-5);
+      margin-top: var(--sp-4);
+      flex-wrap: wrap;
+    }
+
+    .mn-blog-header__meta-item {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-blog-header__meta-item span {
+      color: var(--on-surface);
+      margin-left: 4px;
+    }
+
+    /* Two-column layout */
+    .mn-blog-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      min-height: 60vh;
+    }
+
+    /* Article */
+    .mn-article {
+      padding: var(--sp-6) var(--sp-5);
+      background: var(--surface);
+      font-size: var(--t-body);
+      line-height: 1.8;
+      color: var(--on-surface-variant);
+    }
+
+    .mn-article p {
+      margin-bottom: var(--sp-3);
+      max-width: 680px;
+    }
+
+    .mn-article__dropcap::first-letter {
+      float: left;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 0.85;
+      padding-right: var(--sp-2);
+      color: var(--on-surface);
+    }
+
+    .mn-article h2 {
+      font-size: var(--t-metric);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: var(--sp-6) 0 var(--sp-3);
+      line-height: 1.1;
+    }
+
+    .mn-article h3 {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: var(--sp-5) 0 var(--sp-2);
+      line-height: 1.2;
+    }
+
+    .mn-article blockquote {
+      padding: var(--sp-4) var(--sp-5);
+      background: var(--surface-container-high);
+      margin: var(--sp-5) 0;
+      max-width: 680px;
+    }
+
+    .mn-article blockquote p {
+      font-size: var(--t-metric-sm);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--on-surface);
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
+    .mn-article blockquote cite {
+      display: block;
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      font-style: normal;
+      margin-top: var(--sp-2);
+    }
+
+    .mn-article pre {
+      background: var(--surface-dark);
+      color: var(--on-surface-inv);
+      padding: var(--sp-4);
+      font-family: var(--font-mono);
+      font-size: var(--t-body);
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: var(--sp-5) 0;
+      max-width: 680px;
+    }
+
+    .mn-article code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    .mn-article ul {
+      margin: var(--sp-3) 0;
+      max-width: 680px;
+    }
+
+    .mn-article ul li {
+      position: relative;
+      padding: var(--sp-1) 0 var(--sp-1) var(--sp-3);
+    }
+
+    .mn-article ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 6px;
+      height: 6px;
+      background: var(--primary);
+    }
+
+    /* Sticky sidebar / TOC */
+    .mn-blog-sidebar {
+      background: var(--surface-container-low);
+      padding: var(--sp-5) var(--sp-3);
+      position: sticky;
+      top: 0;
+      align-self: start;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+
+    .mn-toc__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-disabled);
+      margin-bottom: var(--sp-3);
+    }
+
+    .mn-toc__list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mn-toc__link {
+      display: block;
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      padding: var(--sp-1) 0;
+      transition: color var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-toc__link:hover {
+      color: var(--on-surface);
+    }
+
+    .mn-toc__link--sub {
+      padding-left: var(--sp-2);
+      font-weight: 500;
+      color: var(--on-surface-disabled);
+    }
+
+    /* Alternating tones in TOC (No-Line Rule) */
+    .mn-toc__link:nth-child(even) {
+      background: var(--surface-container-high);
+      padding-left: var(--sp-1);
+      padding-right: var(--sp-1);
+    }
+
+    /* Related articles */
+    .mn-blog-related {
+      padding: var(--sp-6) var(--sp-5);
+      background: var(--surface-container-lowest);
+    }
+
+    .mn-blog-related__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: var(--sp-4);
+    }
+
+    .mn-blog-related__item {
+      padding: var(--sp-4);
+      display: block;
+      transition: background var(--dur-normal) var(--ease-default);
+    }
+
+    .mn-blog-related__item:nth-child(1) { background: var(--surface); }
+    .mn-blog-related__item:nth-child(2) { background: var(--surface-container-low); }
+    .mn-blog-related__item:nth-child(3) { background: var(--surface-container-high); }
+
+    .mn-blog-related__item:hover {
+      background: var(--surface-container-highest);
+    }
+
+    .mn-blog-related__tag {
+      font-size: var(--t-micro);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-disabled);
+    }
+
+    .mn-blog-related__title {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-top: var(--sp-2);
+      color: var(--on-surface);
+    }
+
+    .mn-blog-related__meta {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-subtle);
+      margin-top: var(--sp-2);
+    }
+
+    @media (max-width: 768px) {
+      .mn-blog-header__title { font-size: var(--t-metric); }
+      .mn-blog-layout { grid-template-columns: 1fr; }
+      .mn-blog-sidebar { position: static; max-height: none; }
+      .mn-blog-related__grid { grid-template-columns: 1fr; }
+      .mn-blog-header { padding: var(--sp-5) var(--sp-3); }
+      .mn-article { padding: var(--sp-4) var(--sp-3); }
+    }
+  </style>
+</head>
+<body data-page="blog">
+  <div id="mn-nav"></div>
+  <main class="mn-main">
+
+    <header class="mn-blog-header">
+      <div class="mn-blog-header__index" data-i18n="blog.label">ESSAY NO. 07</div>
+      <h1 class="mn-blog-header__title" data-i18n="blog.title">The Void-and-Form Philosophy in Interface Design</h1>
+      <div class="mn-blog-header__meta">
+        <div class="mn-blog-header__meta-item" data-i18n="blog.author_label">AUTHOR <span>K. TANAKA</span></div>
+        <div class="mn-blog-header__meta-item" data-i18n="blog.date_label">DATE <span>2026.03.15</span></div>
+        <div class="mn-blog-header__meta-item" data-i18n="blog.reading_time">READING TIME <span>12 MIN</span></div>
+      </div>
+    </header>
+
+    <div class="mn-blog-layout">
+      <article class="mn-article">
+
+        <p class="mn-article__dropcap" data-i18n="blog.p1">In the practice of interface design, we often encounter a paradox: the more elements we add to communicate clarity, the less clear the result becomes. This tension between presence and absence, between void and form, sits at the heart of what we call the Monolith approach to design systems. It is not minimalism for its own sake, but a deliberate philosophical stance on how digital surfaces should address human perception.</p>
+
+        <h2 id="origins" data-i18n="blog.h2_origins">The Origins of Void-and-Form</h2>
+
+        <p data-i18n="blog.p2">The concept draws from multiple traditions. In Japanese aesthetics, the notion of "ma" describes the meaningful use of negative space, the pregnant pause between notes, the gap that gives form its definition. In Western brutalist architecture, raw concrete masses command attention through their sheer material presence, not through ornament. The Monolith Noir system synthesizes these sensibilities into a coherent interface methodology.</p>
+
+        <p data-i18n="blog.p3">When we strip away color, rounded corners, drop shadows, and decorative borders, what remains must carry its own weight. Every element earns its place through purpose, not decoration. The surface itself becomes the primary design material, distinguished only by tonal shifts in grey value.</p>
+
+        <h2 id="principles" data-i18n="blog.h2_principles">Core Principles</h2>
+
+        <h3 id="principle-1" data-i18n="blog.h3_tonal">Tonal Separation Over Linear Division</h3>
+
+        <p data-i18n="blog.p4">Traditional design systems rely heavily on 1px borders to delineate sections. The Void-and-Form approach replaces these with surface tone transitions. A sidebar at #F3F3F3 sits next to content at #F9F9F9. The eye perceives the boundary without needing an explicit line. This creates interfaces that feel unified rather than compartmentalized.</p>
+
+        <blockquote>
+          <p data-i18n="blog.quote">"The line between two surfaces is not drawn; it is implied by the surfaces themselves."</p>
+          <cite data-i18n="blog.quote_author">-- From the Monolith Noir Design Manifesto</cite>
+        </blockquote>
+
+        <h3 id="principle-2" data-i18n="blog.h3_mono">Monochromatic Discipline</h3>
+
+        <p data-i18n="blog.p5">By constraining the palette to pure greyscale, every design decision must be resolved through proportion, weight, spacing, and typographic hierarchy. Status is conveyed through numeric percentages and textual labels, not through the semantic shortcuts of green, red, and yellow.</p>
+
+        <ul>
+          <li data-i18n="blog.li_1">Surface hierarchy: white through black, 8 distinct tonal values</li>
+          <li data-i18n="blog.li_2">Text hierarchy: 5 weight levels from primary to disabled</li>
+          <li data-i18n="blog.li_3">Status indication: numeric percentages paired with text labels</li>
+          <li data-i18n="blog.li_4">Accent: black fills on white ground, inverted for emphasis</li>
+        </ul>
+
+        <h3 id="principle-3" data-i18n="blog.h3_sharp">Sharp Geometry</h3>
+
+        <p data-i18n="blog.p6">Border radius is set to zero across the entire system. This is not an oversight but a deliberate constraint. Rounded corners soften perception and create approachability. The Monolith approach deliberately maintains sharpness, producing interfaces with an architectural quality that commands attention through precision.</p>
+
+        <h2 id="implementation" data-i18n="blog.h2_implementation">Implementation in Code</h2>
+
+        <p data-i18n="blog.p7">The design token system encodes these principles as CSS custom properties. Every decision flows from a central truth:</p>
+
+        <pre><code>:root {
+  --surface-container-lowest:  #FFFFFF;  /* Pure white */
+  --surface:                   #F9F9F9;  /* Gallery floor */
+  --surface-container-low:     #F3F3F3;  /* Secondary panels */
+  --surface-container-high:    #EEEEEE;  /* Information blocks */
+  --surface-container-highest: #E0E0E0;  /* Contrast partner */
+  --primary:                   #1B1B1B;  /* The Monolith */
+}</code></pre>
+
+        <h2 id="conclusion" data-i18n="blog.h2_conclusion">Conclusion</h2>
+
+        <p data-i18n="blog.p8">The Void-and-Form philosophy is not about removing things. It is about revealing the essential structure that was always there, hidden beneath layers of decorative convention. By embracing the void, we give form its meaning. By limiting our palette to monochrome, we discover the full richness of tonal space. The brutalist gallery does not lack warmth; it redefines what warmth means in the context of digital surfaces.</p>
+
+      </article>
+
+      <aside class="mn-blog-sidebar">
+        <nav class="mn-toc" aria-label="Table of contents">
+          <div class="mn-toc__label" data-i18n="blog.toc">TABLE OF CONTENTS</div>
+          <div class="mn-toc__list">
+            <a href="#origins" class="mn-toc__link" data-i18n="blog.toc_origins">The Origins of Void-and-Form</a>
+            <a href="#principles" class="mn-toc__link" data-i18n="blog.toc_principles">Core Principles</a>
+            <a href="#principle-1" class="mn-toc__link mn-toc__link--sub" data-i18n="blog.toc_tonal">Tonal Separation</a>
+            <a href="#principle-2" class="mn-toc__link mn-toc__link--sub" data-i18n="blog.toc_mono">Monochromatic Discipline</a>
+            <a href="#principle-3" class="mn-toc__link mn-toc__link--sub" data-i18n="blog.toc_sharp">Sharp Geometry</a>
+            <a href="#implementation" class="mn-toc__link" data-i18n="blog.toc_implementation">Implementation in Code</a>
+            <a href="#conclusion" class="mn-toc__link" data-i18n="blog.toc_conclusion">Conclusion</a>
+          </div>
+        </nav>
+      </aside>
+    </div>
+
+    <section class="mn-blog-related">
+      <span class="mn-label" data-i18n="blog.related">RELATED ARTICLES</span>
+      <div class="mn-blog-related__grid">
+        <a href="#" class="mn-blog-related__item">
+          <div class="mn-blog-related__tag" data-i18n="blog.related_tag_1">DESIGN SYSTEMS</div>
+          <div class="mn-blog-related__title" data-i18n="blog.related_title_1">The No-Line Rule: Designing Without Borders</div>
+          <div class="mn-blog-related__meta" data-i18n="blog.related_meta_1">8 MIN READ</div>
+        </a>
+        <a href="#" class="mn-blog-related__item">
+          <div class="mn-blog-related__tag" data-i18n="blog.related_tag_2">TYPOGRAPHY</div>
+          <div class="mn-blog-related__title" data-i18n="blog.related_title_2">Staccato Rhythm in Type Scale</div>
+          <div class="mn-blog-related__meta" data-i18n="blog.related_meta_2">5 MIN READ</div>
+        </a>
+        <a href="#" class="mn-blog-related__item">
+          <div class="mn-blog-related__tag" data-i18n="blog.related_tag_3">PHILOSOPHY</div>
+          <div class="mn-blog-related__title" data-i18n="blog.related_title_3">Monochrome as Creative Constraint</div>
+          <div class="mn-blog-related__meta" data-i18n="blog.related_meta_3">10 MIN READ</div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

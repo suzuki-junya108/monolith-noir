@@ -1,0 +1,79 @@
+/* ============================================================
+   MONOLITH NOIR v1.0 — Design Tokens
+   The Brutalist Gallery — Void-and-Form Philosophy
+
+   Surface hierarchy per DESIGN.md:
+     surface             → gallery floor (base bg)
+     surface-container-low  → secondary information blocks
+     surface-container-lowest → pure white, high-focus areas
+     surface-container-high → elevated panels
+     surface-container-highest → used with primary for contrast
+
+   No accent colors. Strictly monochromatic.
+   ============================================================ */
+
+:root {
+  /* ── Primary (The Monolith) ── */
+  --primary:    #1B1B1B;
+  --on-primary: #FFFFFF;
+
+  /* ── Surface Hierarchy ── */
+  --surface:                    #F9F9F9;  /* Gallery floor */
+  --surface-container-low:      #F3F3F3;  /* Secondary info blocks */
+  --surface-container-lowest:   #FFFFFF;  /* Pure white — graphs, active forms */
+  --surface-container-high:     #EEEEEE;  /* Elevated panels */
+  --surface-container-highest:  #E0E0E0;  /* Contrast partner */
+  --surface-dark:               #0A0A0A;  /* Inverted / void sections */
+
+  /* Signature Texture: Frosted glass header */
+  --surface-glass: rgba(249, 249, 249, 0.80);
+
+  /* ── Text Hierarchy ── */
+  --on-surface:          #1B1B1B;  /* Primary text */
+  --on-surface-variant:  #4A4A4A;  /* Secondary text */
+  --on-surface-subtle:   #8A8A8A;  /* Tertiary / metadata */
+  --on-surface-disabled: #C0C0C0;  /* Disabled */
+  --on-surface-inv:      #FFFFFF;  /* On dark surfaces */
+
+  /* ── Spacing — 8px base grid ── */
+  --sp-1:  8px;
+  --sp-2:  16px;
+  --sp-3:  24px;   /* "generous whitespace (spacing level 3)" per DESIGN.md */
+  --sp-4:  32px;
+  --sp-5:  48px;
+  --sp-6:  64px;
+  --sp-7:  96px;
+  --sp-8: 128px;
+
+  /* ── Typography — Inter across all levels ── */
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* "Staccato" rhythm: extreme alternation */
+  --t-display:  2.25rem;  /* 36px — Display / Large Headline. Bold, tight tracking (-2%) */
+  --t-metric:   1.875rem; /* 30px — Metric / Title. Bold, primary black */
+  --t-metric-sm:1.5rem;   /* 24px — Metric / Title (smaller) */
+  --t-body:     0.875rem; /* 14px — Body. Regular weight */
+  --t-label:    10px;     /* Editorial Label. Bold, uppercase, wide tracking (5%) */
+  --t-micro:    8px;      /* Graph axes, tertiary timestamps */
+
+  /* ── Motion — Deliberate, not kinetic ── */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter:   cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit:    cubic-bezier(0.4, 0, 1, 1);
+
+  --dur-fast:     120ms;
+  --dur-normal:   250ms;
+  --dur-slow:     400ms;
+
+  /* ── Elevation — Atmospheric only ── */
+  /* "No drop shadows on standard cards; reserve only for floating navigation" */
+  --shadow-float: 0 20px 40px rgba(27, 27, 27, 0.04);
+
+  /* ── Layout ── */
+  --nav-w:  260px;
+
+  /* ── Hairline accent — per DESIGN.md: "only as hairline accents at 5-10%" ── */
+  --hairline: rgba(27, 27, 27, 0.05);
+  --hairline-hover: rgba(27, 27, 27, 0.10);
+}

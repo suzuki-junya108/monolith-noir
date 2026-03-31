@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="contact">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- Page Header -->
+    <div class="mn-page-header">
+      <div>
+        <h1 class="mn-page-title" data-i18n="contact.title">CONTACT</h1>
+        <p class="mn-page-sub" data-i18n="contact.subtitle">Get in touch with the void</p>
+      </div>
+      <span class="mn-label" data-i18n="contact.response_time">RESPONSE WITHIN 24H</span>
+    </div>
+
+    <!-- Two-column layout -->
+    <section class="mn-section">
+      <div class="mn-bento mn-bento--2col" style="align-items:start;">
+
+        <!-- Form Column -->
+        <div class="mn-cell" style="background:var(--surface-container-lowest);">
+          <span class="mn-label" data-i18n="contact.form_label">SEND A MESSAGE</span>
+          <form onsubmit="return false;" style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-2);">
+
+            <div class="mn-form-row">
+              <div class="mn-form-group">
+                <label class="mn-form-label" for="contact-first" data-i18n="contact.first_name_label">FIRST NAME</label>
+                <input class="mn-form-input" type="text" id="contact-first" data-i18n-placeholder="contact.first_name_placeholder" placeholder="First name">
+              </div>
+              <div class="mn-form-group">
+                <label class="mn-form-label" for="contact-last" data-i18n="contact.last_name_label">LAST NAME</label>
+                <input class="mn-form-input" type="text" id="contact-last" data-i18n-placeholder="contact.last_name_placeholder" placeholder="Last name">
+              </div>
+            </div>
+
+            <div class="mn-form-group">
+              <label class="mn-form-label" for="contact-email" data-i18n="contact.email_label">EMAIL</label>
+              <input class="mn-form-input" type="email" id="contact-email" data-i18n-placeholder="contact.email_placeholder" placeholder="name@example.com">
+            </div>
+
+            <div class="mn-form-group">
+              <label class="mn-form-label" for="contact-subject" data-i18n="contact.subject_label">SUBJECT</label>
+              <select class="mn-form-select" id="contact-subject">
+                <option value="" data-i18n="contact.subject_default">Select a topic</option>
+                <option value="general" data-i18n="contact.subject_general">General Inquiry</option>
+                <option value="support" data-i18n="contact.subject_support">Technical Support</option>
+                <option value="licensing" data-i18n="contact.subject_licensing">Licensing</option>
+                <option value="collaboration" data-i18n="contact.subject_collaboration">Collaboration</option>
+              </select>
+            </div>
+
+            <div class="mn-form-group">
+              <label class="mn-form-label" for="contact-message" data-i18n="contact.message_label">MESSAGE</label>
+              <textarea class="mn-form-textarea" id="contact-message" data-i18n-placeholder="contact.message_placeholder" placeholder="Describe your inquiry..."></textarea>
+            </div>
+
+            <button type="submit" class="mn-btn mn-btn--primary" style="align-self:flex-start;" data-i18n="contact.submit">SEND MESSAGE</button>
+
+          </form>
+        </div>
+
+        <!-- Contact Info Column -->
+        <div style="display:flex;flex-direction:column;gap:var(--sp-3);">
+
+          <div class="mn-cell mn-cell--void">
+            <span class="mn-label" data-i18n="contact.info_label">CONTACT INFO</span>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-2);">
+              <div>
+                <span class="mn-label" style="color:rgba(255,255,255,0.4);" data-i18n="contact.info_email_label">EMAIL</span>
+                <p style="font-size:var(--t-body);margin-top:4px;">hello@monolith-noir.io</p>
+              </div>
+              <div>
+                <span class="mn-label" style="color:rgba(255,255,255,0.4);" data-i18n="contact.info_location_label">LOCATION</span>
+                <p style="font-size:var(--t-body);margin-top:4px;" data-i18n="contact.info_location">Tokyo, Japan</p>
+              </div>
+              <div>
+                <span class="mn-label" style="color:rgba(255,255,255,0.4);" data-i18n="contact.info_hours_label">HOURS</span>
+                <p style="font-size:var(--t-body);margin-top:4px;" data-i18n="contact.info_hours">MON — FRI, 09:00 — 18:00 JST</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mn-cell">
+            <span class="mn-label" data-i18n="contact.social_label">CONNECT</span>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-2);">
+              <a href="#" style="font-size:var(--t-body);font-weight:600;display:flex;align-items:center;gap:var(--sp-1);">
+                <span style="font-family:var(--font-mono);font-size:9px;color:var(--on-surface-disabled);">01</span>
+                <span>GitHub</span>
+              </a>
+              <a href="#" style="font-size:var(--t-body);font-weight:600;display:flex;align-items:center;gap:var(--sp-1);">
+                <span style="font-family:var(--font-mono);font-size:9px;color:var(--on-surface-disabled);">02</span>
+                <span>Twitter / X</span>
+              </a>
+              <a href="#" style="font-size:var(--t-body);font-weight:600;display:flex;align-items:center;gap:var(--sp-1);">
+                <span style="font-family:var(--font-mono);font-size:9px;color:var(--on-surface-disabled);">03</span>
+                <span>Dribbble</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="mn-cell" style="background:var(--surface-container-high);">
+            <span class="mn-label" data-i18n="contact.faq_label">FAQ</span>
+            <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-top:var(--sp-1);" data-i18n="contact.faq_desc">Check our documentation for common questions about licensing, usage, and integration.</p>
+            <a href="docs.html" class="mn-btn mn-btn--text" style="align-self:flex-start;margin-top:var(--sp-1);" data-i18n="contact.faq_link">VIEW DOCS</a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

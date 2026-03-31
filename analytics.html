@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ── The Observation Deck ── */
+
+    .mn-analytics-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-float);
+      padding: var(--sp-3) var(--sp-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mn-analytics-topbar__title {
+      font-size: var(--t-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .mn-analytics-topbar__right {
+      display: flex;
+      gap: var(--sp-3);
+      align-items: center;
+    }
+
+    .mn-analytics-topbar__date {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      color: var(--on-surface-subtle);
+      letter-spacing: 0.02em;
+    }
+
+    .mn-analytics-topbar__export {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      color: var(--on-surface);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+    }
+
+    /* ── KPI Cards: Void-and-Form alternation ── */
+    .mn-kpi-wall {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .mn-kpi {
+      padding: var(--sp-4) var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-1);
+    }
+
+    /* Alternating tones */
+    .mn-kpi:nth-child(1) { background: var(--primary); color: var(--on-primary); }
+    .mn-kpi:nth-child(2) { background: var(--surface-container-lowest); }
+    .mn-kpi:nth-child(3) { background: var(--surface-container-low); }
+    .mn-kpi:nth-child(4) { background: var(--surface-container-high); }
+    .mn-kpi:nth-child(5) { background: var(--surface-dark); color: var(--on-surface-inv); }
+    .mn-kpi:nth-child(6) { background: var(--surface-container-highest); }
+
+    .mn-kpi__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .mn-kpi__value {
+      font-size: var(--t-metric);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .mn-kpi__delta {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      opacity: 0.5;
+    }
+
+    /* Sparkline mini bars */
+    .mn-sparkline {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 28px;
+      margin-top: var(--sp-1);
+    }
+
+    .mn-sparkline__bar {
+      flex: 1;
+      min-height: 2px;
+      transition: height var(--dur-normal) var(--ease-default);
+    }
+
+    /* Sparkline color adapts to parent background */
+    .mn-kpi:nth-child(1) .mn-sparkline__bar { background: rgba(255, 255, 255, 0.3); }
+    .mn-kpi:nth-child(2) .mn-sparkline__bar,
+    .mn-kpi:nth-child(3) .mn-sparkline__bar,
+    .mn-kpi:nth-child(4) .mn-sparkline__bar,
+    .mn-kpi:nth-child(6) .mn-sparkline__bar { background: var(--primary); opacity: 0.25; }
+    .mn-kpi:nth-child(5) .mn-sparkline__bar { background: rgba(255, 255, 255, 0.2); }
+
+    /* ── Body Grid ── */
+    .mn-analytics-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .mn-analytics-panel {
+      padding: var(--sp-5);
+    }
+
+    /* No-Line Rule: tonal separation */
+    .mn-analytics-panel:nth-child(1) { background: var(--surface-container-lowest); }
+    .mn-analytics-panel:nth-child(2) { background: var(--surface-container-low); }
+    .mn-analytics-panel--full {
+      grid-column: 1 / -1;
+      background: var(--surface);
+    }
+
+    .mn-analytics-panel__title {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      margin-bottom: var(--sp-4);
+    }
+
+    /* Horizontal bar chart */
+    .mn-hchart-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 48px;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: var(--sp-1) 0;
+    }
+
+    .mn-hchart-row__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .mn-hchart-row__track {
+      height: 8px;
+      background: var(--surface-container-highest);
+    }
+
+    .mn-hchart-row__fill {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .mn-hchart-row:nth-child(even) .mn-hchart-row__fill {
+      background: var(--on-surface-subtle);
+    }
+
+    .mn-hchart-row__val {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      color: var(--on-surface-variant);
+      text-align: right;
+    }
+
+    /* Activity feed */
+    .mn-event {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: var(--sp-2);
+      padding: var(--sp-2) 0;
+      align-items: start;
+    }
+
+    .mn-event + .mn-event {
+      background: var(--surface);
+      padding: var(--sp-2);
+    }
+
+    .mn-event__icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--t-micro);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-subtle);
+      transition: background var(--dur-fast) var(--ease-default),
+                  color var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-event:hover .mn-event__icon {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .mn-event__title {
+      font-size: var(--t-body);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .mn-event__desc {
+      font-size: var(--t-label);
+      color: var(--on-surface-subtle);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .mn-event__time {
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      color: var(--on-surface-disabled);
+      white-space: nowrap;
+    }
+
+    /* Data table */
+    .mn-perf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--t-body);
+    }
+
+    .mn-perf-table thead {
+      background: var(--surface-container-high);
+    }
+
+    .mn-perf-table th {
+      text-align: left;
+      padding: var(--sp-1) var(--sp-2);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-perf-table td {
+      padding: var(--sp-2);
+      vertical-align: middle;
+    }
+
+    /* Alternating surface tones (No-Line Rule) */
+    .mn-perf-table tbody tr:nth-child(odd) {
+      background: var(--surface-container-lowest);
+    }
+
+    .mn-perf-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+
+    .mn-perf-table .mn-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .mn-perf-table .mn-status-text {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1200px) {
+      .mn-kpi-wall { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .mn-kpi-wall { grid-template-columns: repeat(2, 1fr); }
+      .mn-analytics-body { grid-template-columns: 1fr; }
+      .mn-analytics-topbar {
+        padding: var(--sp-2) var(--sp-3);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--sp-1);
+      }
+      .mn-analytics-topbar__title { font-size: var(--t-metric); }
+    }
+  </style>
+</head>
+<body data-page="analytics">
+  <div id="mn-nav"></div>
+  <main class="mn-main">
+
+    <!-- ═══════ FROSTED GLASS TOP BAR ═══════ -->
+    <div class="mn-analytics-topbar">
+      <h1 class="mn-analytics-topbar__title" data-i18n="analytics.title">ANALYTICS</h1>
+      <div class="mn-analytics-topbar__right">
+        <span class="mn-analytics-topbar__date">2026.03.01 — 2026.03.30</span>
+        <button class="mn-analytics-topbar__export" data-i18n="analytics.export">EXPORT</button>
+      </div>
+    </div>
+
+    <!-- ═══════ KPI WALL ═══════ -->
+    <div class="mn-kpi-wall">
+      <div class="mn-kpi">
+        <div class="mn-kpi__label" data-i18n="analytics.pageviews">PAGEVIEWS</div>
+        <div class="mn-kpi__value">284,391</div>
+        <div class="mn-kpi__delta">+12.4%</div>
+        <div class="mn-sparkline">
+          <div class="mn-sparkline__bar" style="height:60%"></div>
+          <div class="mn-sparkline__bar" style="height:45%"></div>
+          <div class="mn-sparkline__bar" style="height:72%"></div>
+          <div class="mn-sparkline__bar" style="height:55%"></div>
+          <div class="mn-sparkline__bar" style="height:80%"></div>
+          <div class="mn-sparkline__bar" style="height:68%"></div>
+          <div class="mn-sparkline__bar" style="height:90%"></div>
+        </div>
+      </div>
+
+      <div class="mn-kpi">
+        <div class="mn-kpi__label" data-i18n="analytics.sessions">SESSIONS</div>
+        <div class="mn-kpi__value">92,847</div>
+        <div class="mn-kpi__delta">+8.2%</div>
+        <div class="mn-sparkline">
+          <div class="mn-sparkline__bar" style="height:40%"></div>
+          <div class="mn-sparkline__bar" style="height:55%"></div>
+          <div class="mn-sparkline__bar" style="height:48%"></div>
+          <div class="mn-sparkline__bar" style="height:65%"></div>
+          <div class="mn-sparkline__bar" style="height:58%"></div>
+          <div class="mn-sparkline__bar" style="height:70%"></div>
+          <div class="mn-sparkline__bar" style="height:75%"></div>
+        </div>
+      </div>
+
+      <div class="mn-kpi">
+        <div class="mn-kpi__label" data-i18n="analytics.conversions">CONVERSIONS</div>
+        <div class="mn-kpi__value">3,204</div>
+        <div class="mn-kpi__delta">+3.7%</div>
+        <div class="mn-sparkline">
+          <div class="mn-sparkline__bar" style="height:30%"></div>
+          <div class="mn-sparkline__bar" style="height:35%"></div>
+          <div class="mn-sparkline__bar" style="height:42%"></div>
+          <div class="mn-sparkline__bar" style="height:38%"></div>
+          <div class="mn-sparkline__bar" style="height:50%"></div>
+          <div class="mn-sparkline__bar" style="height:45%"></div>
+          <div class="mn-sparkline__bar" style="height:55%"></div>
+        </div>
+      </div>
+
+      <div class="mn-kpi">
+        <div class="mn-kpi__label" data-i18n="analytics.revenue">REVENUE</div>
+        <div class="mn-kpi__value">$48,290</div>
+        <div class="mn-kpi__delta">-2.1%</div>
+        <div class="mn-sparkline">
+          <div class="mn-sparkline__bar" style="height:75%"></div>
+          <div class="mn-sparkline__bar" style="height:70%"></div>
+          <div class="mn-sparkline__bar" style="height:65%"></div>
+          <div class="mn-sparkline__bar" style="height:60%"></div>
+          <div class="mn-sparkline__bar" style="height:58%"></div>
+          <div class="mn-sparkline__bar" style="height:55%"></div>
+          <div class="mn-sparkline__bar" style="height:52%"></div>
+        </div>
+      </div>
+
+      <div class="mn-kpi">
+        <div class="mn-kpi__label" data-i18n="analytics.bounce_rate">BOUNCE RATE</div>
+        <div class="mn-kpi__value">34.8%</div>
+        <div class="mn-kpi__delta">-1.5%</div>
+        <div class="mn-sparkline">
+          <div class="mn-sparkline__bar" style="height:50%"></div>
+          <div class="mn-sparkline__bar" style="height:48%"></div>
+          <div class="mn-sparkline__bar" style="height:45%"></div>
+          <div class="mn-sparkline__bar" style="height:42%"></div>
+          <div class="mn-sparkline__bar" style="height:40%"></div>
+          <div class="mn-sparkline__bar" style="height:38%"></div>
+          <div class="mn-sparkline__bar" style="height:35%"></div>
+        </div>
+      </div>
+
+      <div class="mn-kpi">
+        <div class="mn-kpi__label" data-i18n="analytics.avg_duration">AVG DURATION</div>
+        <div class="mn-kpi__value">4:32</div>
+        <div class="mn-kpi__delta">+6.8%</div>
+        <div class="mn-sparkline">
+          <div class="mn-sparkline__bar" style="height:35%"></div>
+          <div class="mn-sparkline__bar" style="height:40%"></div>
+          <div class="mn-sparkline__bar" style="height:50%"></div>
+          <div class="mn-sparkline__bar" style="height:55%"></div>
+          <div class="mn-sparkline__bar" style="height:60%"></div>
+          <div class="mn-sparkline__bar" style="height:65%"></div>
+          <div class="mn-sparkline__bar" style="height:70%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ BODY PANELS ═══════ -->
+    <div class="mn-analytics-body">
+
+      <!-- Traffic Sources -->
+      <div class="mn-analytics-panel">
+        <div class="mn-analytics-panel__title" data-i18n="analytics.traffic_sources">TOP TRAFFIC SOURCES</div>
+        <div class="mn-hchart-row">
+          <div class="mn-hchart-row__label">ORGANIC</div>
+          <div class="mn-hchart-row__track"><div class="mn-hchart-row__fill" style="width:78%"></div></div>
+          <div class="mn-hchart-row__val">78%</div>
+        </div>
+        <div class="mn-hchart-row">
+          <div class="mn-hchart-row__label">DIRECT</div>
+          <div class="mn-hchart-row__track"><div class="mn-hchart-row__fill" style="width:52%"></div></div>
+          <div class="mn-hchart-row__val">52%</div>
+        </div>
+        <div class="mn-hchart-row">
+          <div class="mn-hchart-row__label">REFERRAL</div>
+          <div class="mn-hchart-row__track"><div class="mn-hchart-row__fill" style="width:35%"></div></div>
+          <div class="mn-hchart-row__val">35%</div>
+        </div>
+        <div class="mn-hchart-row">
+          <div class="mn-hchart-row__label">SOCIAL</div>
+          <div class="mn-hchart-row__track"><div class="mn-hchart-row__fill" style="width:24%"></div></div>
+          <div class="mn-hchart-row__val">24%</div>
+        </div>
+        <div class="mn-hchart-row">
+          <div class="mn-hchart-row__label">EMAIL</div>
+          <div class="mn-hchart-row__track"><div class="mn-hchart-row__fill" style="width:18%"></div></div>
+          <div class="mn-hchart-row__val">18%</div>
+        </div>
+        <div class="mn-hchart-row">
+          <div class="mn-hchart-row__label">PAID</div>
+          <div class="mn-hchart-row__track"><div class="mn-hchart-row__fill" style="width:12%"></div></div>
+          <div class="mn-hchart-row__val">12%</div>
+        </div>
+      </div>
+
+      <!-- Recent Events -->
+      <div class="mn-analytics-panel">
+        <div class="mn-analytics-panel__title" data-i18n="analytics.recent_events">RECENT EVENTS</div>
+        <div class="mn-event">
+          <div class="mn-event__icon">CVR</div>
+          <div>
+            <div class="mn-event__title" data-i18n="analytics.event_1">Conversion goal reached</div>
+            <div class="mn-event__desc" data-i18n="analytics.event_1_desc">Monthly target of 3,000 conversions exceeded</div>
+          </div>
+          <div class="mn-event__time">14:32</div>
+        </div>
+        <div class="mn-event">
+          <div class="mn-event__icon">TRF</div>
+          <div>
+            <div class="mn-event__title" data-i18n="analytics.event_2">Traffic spike detected</div>
+            <div class="mn-event__desc" data-i18n="analytics.event_2_desc">Organic traffic increased 340% from /blog/void-form</div>
+          </div>
+          <div class="mn-event__time">12:18</div>
+        </div>
+        <div class="mn-event">
+          <div class="mn-event__icon">CMP</div>
+          <div>
+            <div class="mn-event__title" data-i18n="analytics.event_3">New campaign launched</div>
+            <div class="mn-event__desc" data-i18n="analytics.event_3_desc">Email campaign "Q1 Noir" sent to 24,000 subscribers</div>
+          </div>
+          <div class="mn-event__time">09:45</div>
+        </div>
+        <div class="mn-event">
+          <div class="mn-event__icon">BNC</div>
+          <div>
+            <div class="mn-event__title" data-i18n="analytics.event_4">Bounce rate improved</div>
+            <div class="mn-event__desc" data-i18n="analytics.event_4_desc">Landing page bounce rate dropped below 35%</div>
+          </div>
+          <div class="mn-event__time">08:12</div>
+        </div>
+        <div class="mn-event">
+          <div class="mn-event__icon">RPT</div>
+          <div>
+            <div class="mn-event__title" data-i18n="analytics.event_5">Report generated</div>
+            <div class="mn-event__desc" data-i18n="analytics.event_5_desc">Weekly performance report exported</div>
+          </div>
+          <div class="mn-event__time">YESTERDAY</div>
+        </div>
+      </div>
+
+      <!-- Page Performance Table -->
+      <div class="mn-analytics-panel mn-analytics-panel--full">
+        <div class="mn-analytics-panel__title" data-i18n="analytics.page_performance">PAGE PERFORMANCE</div>
+        <table class="mn-perf-table">
+          <thead>
+            <tr>
+              <th data-i18n="analytics.th_page">PAGE</th>
+              <th data-i18n="analytics.th_views">VIEWS</th>
+              <th data-i18n="analytics.th_unique">UNIQUE</th>
+              <th data-i18n="analytics.th_bounce">BOUNCE</th>
+              <th data-i18n="analytics.th_avg_time">AVG TIME</th>
+              <th data-i18n="analytics.th_status">STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>/</td>
+              <td class="mn-mono">84,291</td>
+              <td class="mn-mono">62,104</td>
+              <td class="mn-mono">28.4%</td>
+              <td class="mn-mono">3:42</td>
+              <td><span class="mn-status-text">ACTIVE 100%</span></td>
+            </tr>
+            <tr>
+              <td>/gallery</td>
+              <td class="mn-mono">52,847</td>
+              <td class="mn-mono">41,290</td>
+              <td class="mn-mono">22.1%</td>
+              <td class="mn-mono">5:18</td>
+              <td><span class="mn-status-text">ACTIVE 100%</span></td>
+            </tr>
+            <tr>
+              <td>/blog/void-form</td>
+              <td class="mn-mono">48,102</td>
+              <td class="mn-mono">39,844</td>
+              <td class="mn-mono">18.7%</td>
+              <td class="mn-mono">8:24</td>
+              <td><span class="mn-status-text">ACTIVE 100%</span></td>
+            </tr>
+            <tr>
+              <td>/product</td>
+              <td class="mn-mono">31,456</td>
+              <td class="mn-mono">24,891</td>
+              <td class="mn-mono">35.2%</td>
+              <td class="mn-mono">2:56</td>
+              <td><span class="mn-status-text">PENDING 72%</span></td>
+            </tr>
+            <tr>
+              <td>/pricing</td>
+              <td class="mn-mono">28,390</td>
+              <td class="mn-mono">21,003</td>
+              <td class="mn-mono">41.8%</td>
+              <td class="mn-mono">1:48</td>
+              <td><span class="mn-status-text">ACTIVE 100%</span></td>
+            </tr>
+            <tr>
+              <td>/contact</td>
+              <td class="mn-mono">12,847</td>
+              <td class="mn-mono">10,291</td>
+              <td class="mn-mono">52.3%</td>
+              <td class="mn-mono">1:12</td>
+              <td><span class="mn-status-text">REVIEW 45%</span></td>
+            </tr>
+            <tr>
+              <td>/login</td>
+              <td class="mn-mono">9,458</td>
+              <td class="mn-mono">8,712</td>
+              <td class="mn-mono">15.4%</td>
+              <td class="mn-mono">0:42</td>
+              <td><span class="mn-status-text">ACTIVE 100%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

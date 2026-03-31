@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ── The Curator's Control Room ── */
+
+    .mn-dash-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-float);
+      padding: var(--sp-3) var(--sp-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mn-dash-topbar__left {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-3);
+    }
+
+    .mn-dash-topbar__title {
+      font-size: var(--t-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .mn-dash-topbar__clock {
+      font-family: var(--font-mono);
+      font-size: var(--t-body);
+      color: var(--on-surface-subtle);
+      letter-spacing: 0.02em;
+    }
+
+    .mn-dash-topbar__pulse {
+      width: 6px;
+      height: 6px;
+      background: var(--on-surface);
+      animation: mn-pulse 2s steps(2) infinite;
+    }
+
+    @keyframes mn-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    /* ── Stat Monoliths: Void-and-Form alternation ── */
+    .mn-stat-wall {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .mn-stat-block {
+      padding: var(--sp-6) var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-1);
+    }
+
+    .mn-stat-block:nth-child(1) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .mn-stat-block:nth-child(2) {
+      background: var(--surface-container-lowest);
+      color: var(--on-surface);
+    }
+    .mn-stat-block:nth-child(3) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .mn-stat-block:nth-child(4) {
+      background: var(--surface-dark);
+      color: var(--on-surface-inv);
+    }
+
+    .mn-stat-block__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .mn-stat-block__value {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .mn-stat-block__delta {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      opacity: 0.5;
+    }
+
+    /* ── Dashboard Body ── */
+    .mn-dash-body {
+      padding: var(--sp-5);
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--sp-4);
+    }
+
+    .mn-dash-panel {
+      background: var(--surface-container-lowest);
+      padding: var(--sp-4);
+    }
+
+    .mn-dash-panel--alt {
+      background: var(--surface-container-low);
+    }
+
+    .mn-dash-panel__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--sp-4);
+    }
+
+    /* ── Vertical Bar Chart: Architectural Columns ── */
+    .mn-vbar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--sp-2);
+      height: 220px;
+      padding-top: var(--sp-2);
+    }
+
+    .mn-vbar {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-1);
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .mn-vbar__bar {
+      width: 100%;
+      background: var(--primary);
+      transition: height 0.8s var(--ease-default);
+    }
+
+    .mn-vbar:nth-child(even) .mn-vbar__bar {
+      background: var(--on-surface-subtle);
+    }
+
+    .mn-vbar__label {
+      font-size: var(--t-micro);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-vbar__val {
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      color: var(--on-surface-subtle);
+    }
+
+    /* ── System Status: Progress Bars ── */
+    .mn-progress {
+      margin-bottom: var(--sp-2);
+    }
+
+    .mn-progress__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .mn-progress__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .mn-progress__pct {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .mn-progress__track {
+      height: 6px;
+      background: var(--surface-container-highest);
+    }
+
+    .mn-progress__fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.6s var(--ease-default);
+    }
+
+    /* ── Activity Feed: 48px square icon container ── */
+    .mn-activity-item {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: var(--sp-2);
+      padding: var(--sp-2) 0;
+      align-items: start;
+    }
+
+    .mn-activity-item + .mn-activity-item {
+      background: var(--surface-container-low);
+      padding: var(--sp-2);
+    }
+
+    .mn-activity-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-subtle);
+      transition: background var(--dur-fast) var(--ease-default),
+                  color var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-activity-item:hover .mn-activity-icon {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .mn-activity-item__title {
+      font-size: var(--t-body);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .mn-activity-item__desc {
+      font-size: var(--t-label);
+      color: var(--on-surface-subtle);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .mn-activity-item__time {
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      color: var(--on-surface-disabled);
+      white-space: nowrap;
+      align-self: start;
+      margin-top: 4px;
+    }
+
+    /* ── Data Table: Alternating Surface Tones ── */
+    .mn-data-wall {
+      background: var(--surface-container-lowest);
+      padding: var(--sp-5);
+    }
+
+    .mn-data-wall__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--sp-3);
+    }
+
+    .mn-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--t-body);
+    }
+
+    .mn-data-table thead {
+      background: var(--surface-container-high);
+    }
+
+    .mn-data-table th {
+      text-align: left;
+      padding: var(--sp-1) var(--sp-2);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-data-table td {
+      padding: var(--sp-2);
+      vertical-align: middle;
+    }
+
+    /* No-Line Rule: alternating surface tones instead of borders */
+    .mn-data-table tbody tr:nth-child(odd) {
+      background: var(--surface);
+    }
+
+    .mn-data-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+
+    .mn-data-table .mn-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .mn-data-table .mn-status {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Horizontal chart rows */
+    .mn-hbar-row {
+      display: grid;
+      grid-template-columns: 100px 1fr 48px;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: var(--sp-1) 0;
+    }
+
+    .mn-hbar-row__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .mn-hbar-row__track {
+      height: 8px;
+      background: var(--surface-container-highest);
+    }
+
+    .mn-hbar-row__fill {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .mn-hbar-row__val {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      color: var(--on-surface-variant);
+      text-align: right;
+    }
+
+    @media (max-width: 900px) {
+      .mn-stat-wall { grid-template-columns: repeat(2, 1fr); }
+      .mn-dash-body { grid-template-columns: 1fr; }
+      .mn-stat-block__value { font-size: 40px; }
+    }
+
+    @media (max-width: 600px) {
+      .mn-stat-wall { grid-template-columns: 1fr; }
+      .mn-dash-body { padding: var(--sp-3); }
+      .mn-dash-topbar { padding: var(--sp-2) var(--sp-3); }
+      .mn-dash-topbar__title { font-size: var(--t-metric); }
+      .mn-data-wall { padding: var(--sp-3); }
+      .mn-vbar-chart { height: 140px; }
+    }
+  </style>
+</head>
+<body data-page="dashboard">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- ═══════ FROSTED GLASS TOP BAR ═══════ -->
+    <div class="mn-dash-topbar">
+      <div class="mn-dash-topbar__left">
+        <h1 class="mn-dash-topbar__title" data-i18n="dashboard.page_title">OVERVIEW</h1>
+        <div class="mn-dash-topbar__pulse" aria-label="Live indicator"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--sp-3)">
+        <span class="mn-dash-topbar__clock" id="mn-live-clock">--:--:--</span>
+      </div>
+    </div>
+
+    <!-- ═══════ STAT MONOLITHS: Void-and-Form Blocks ═══════ -->
+    <div class="mn-stat-wall">
+      <div class="mn-stat-block">
+        <span class="mn-stat-block__label" data-i18n="dashboard.stat_label_1">TOTAL WORKS</span>
+        <span class="mn-stat-block__value">4,291</span>
+        <span class="mn-stat-block__delta">+12.4% VS PREV.</span>
+      </div>
+      <div class="mn-stat-block">
+        <span class="mn-stat-block__label" data-i18n="dashboard.stat_label_2">ACTIVE SERIES</span>
+        <span class="mn-stat-block__value">38</span>
+        <span class="mn-stat-block__delta">+3 THIS WEEK</span>
+      </div>
+      <div class="mn-stat-block">
+        <span class="mn-stat-block__label" data-i18n="dashboard.stat_label_3">UPTIME</span>
+        <span class="mn-stat-block__value">99.8%</span>
+        <span class="mn-stat-block__delta" data-i18n="dashboard.stat_delta_3">STABLE</span>
+      </div>
+      <div class="mn-stat-block">
+        <span class="mn-stat-block__label" data-i18n="dashboard.stat_label_4">PROCESSING</span>
+        <span class="mn-stat-block__value">127</span>
+        <span class="mn-stat-block__delta">QUEUE ACTIVE</span>
+      </div>
+    </div>
+
+    <!-- ═══════ DASHBOARD BODY ═══════ -->
+    <div class="mn-dash-body">
+
+      <!-- Left: Charts -->
+      <div>
+        <!-- Vertical Bar Chart -->
+        <div class="mn-dash-panel">
+          <div class="mn-dash-panel__header">
+            <span class="mn-label" data-i18n="dashboard.chart_label">MONTHLY OUTPUT</span>
+            <span class="mn-label" style="color:var(--on-surface-disabled)" data-i18n="dashboard.chart_period">2026</span>
+          </div>
+          <div class="mn-vbar-chart">
+            <div class="mn-vbar">
+              <div class="mn-vbar__val">1.2K</div>
+              <div class="mn-vbar__bar" style="height:60%"></div>
+              <div class="mn-vbar__label">JAN</div>
+            </div>
+            <div class="mn-vbar">
+              <div class="mn-vbar__val">968</div>
+              <div class="mn-vbar__bar" style="height:48%"></div>
+              <div class="mn-vbar__label">FEB</div>
+            </div>
+            <div class="mn-vbar">
+              <div class="mn-vbar__val">1.4K</div>
+              <div class="mn-vbar__bar" style="height:72%"></div>
+              <div class="mn-vbar__label">MAR</div>
+            </div>
+            <div class="mn-vbar">
+              <div class="mn-vbar__val">1.1K</div>
+              <div class="mn-vbar__bar" style="height:54%"></div>
+              <div class="mn-vbar__label">APR</div>
+            </div>
+            <div class="mn-vbar">
+              <div class="mn-vbar__val">1.5K</div>
+              <div class="mn-vbar__bar" style="height:78%"></div>
+              <div class="mn-vbar__label">MAY</div>
+            </div>
+            <div class="mn-vbar">
+              <div class="mn-vbar__val">1.8K</div>
+              <div class="mn-vbar__bar" style="height:92%"></div>
+              <div class="mn-vbar__label">JUN</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Bars: By Series -->
+        <div class="mn-dash-panel mn-dash-panel--alt" style="margin-top:var(--sp-4)">
+          <div class="mn-dash-panel__header">
+            <span class="mn-label" data-i18n="dashboard.series_label">BY SERIES</span>
+          </div>
+          <div class="mn-hbar-row">
+            <span class="mn-hbar-row__label">GEOMETRIC</span>
+            <div class="mn-hbar-row__track"><div class="mn-hbar-row__fill" style="width:92%"></div></div>
+            <span class="mn-hbar-row__val">921</span>
+          </div>
+          <div class="mn-hbar-row">
+            <span class="mn-hbar-row__label">LINEAR</span>
+            <div class="mn-hbar-row__track"><div class="mn-hbar-row__fill" style="width:76%"></div></div>
+            <span class="mn-hbar-row__val">763</span>
+          </div>
+          <div class="mn-hbar-row">
+            <span class="mn-hbar-row__label">ORGANIC</span>
+            <div class="mn-hbar-row__track"><div class="mn-hbar-row__fill" style="width:64%"></div></div>
+            <span class="mn-hbar-row__val">641</span>
+          </div>
+          <div class="mn-hbar-row">
+            <span class="mn-hbar-row__label">RADIAL</span>
+            <div class="mn-hbar-row__track"><div class="mn-hbar-row__fill" style="width:51%"></div></div>
+            <span class="mn-hbar-row__val">512</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Status + Activity -->
+      <div style="display:flex;flex-direction:column;gap:var(--sp-4)">
+
+        <!-- System Status -->
+        <div class="mn-dash-panel mn-dash-panel--alt">
+          <span class="mn-label" data-i18n="dashboard.status_label">SYSTEM STATUS</span>
+          <div style="margin-top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)">
+            <div class="mn-progress">
+              <div class="mn-progress__header">
+                <span class="mn-progress__label" data-i18n="dashboard.progress_1">STORAGE</span>
+                <span class="mn-progress__pct">74%</span>
+              </div>
+              <div class="mn-progress__track"><div class="mn-progress__fill" style="width:74%"></div></div>
+            </div>
+            <div class="mn-progress">
+              <div class="mn-progress__header">
+                <span class="mn-progress__label" data-i18n="dashboard.progress_2">BANDWIDTH</span>
+                <span class="mn-progress__pct">52%</span>
+              </div>
+              <div class="mn-progress__track"><div class="mn-progress__fill" style="width:52%"></div></div>
+            </div>
+            <div class="mn-progress">
+              <div class="mn-progress__header">
+                <span class="mn-progress__label" data-i18n="dashboard.progress_3">COMPUTE</span>
+                <span class="mn-progress__pct">89%</span>
+              </div>
+              <div class="mn-progress__track"><div class="mn-progress__fill" style="width:89%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="mn-dash-panel" style="flex:1">
+          <span class="mn-label" data-i18n="dashboard.feed_label">RECENT ACTIVITY</span>
+          <div style="margin-top:var(--sp-2);display:flex;flex-direction:column">
+            <div class="mn-activity-item">
+              <div class="mn-activity-icon">PUB</div>
+              <div>
+                <div class="mn-activity-item__title" data-i18n="dashboard.feed_1_title">Series "Geometric Void" published</div>
+                <div class="mn-activity-item__desc" data-i18n="dashboard.feed_1_desc">12 new works added to collection</div>
+              </div>
+              <span class="mn-activity-item__time">14:32</span>
+            </div>
+            <div class="mn-activity-item">
+              <div class="mn-activity-icon">RND</div>
+              <div>
+                <div class="mn-activity-item__title" data-i18n="dashboard.feed_2_title">Batch processing complete</div>
+                <div class="mn-activity-item__desc" data-i18n="dashboard.feed_2_desc">127 items rendered successfully</div>
+              </div>
+              <span class="mn-activity-item__time">13:15</span>
+            </div>
+            <div class="mn-activity-item">
+              <div class="mn-activity-icon">SYS</div>
+              <div>
+                <div class="mn-activity-item__title" data-i18n="dashboard.feed_3_title">Maintenance scheduled</div>
+                <div class="mn-activity-item__desc" data-i18n="dashboard.feed_3_desc">02:00 - 03:00 UTC window</div>
+              </div>
+              <span class="mn-activity-item__time">11:48</span>
+            </div>
+            <div class="mn-activity-item">
+              <div class="mn-activity-icon">UPD</div>
+              <div>
+                <div class="mn-activity-item__title">Token system v1.1 deployed</div>
+                <div class="mn-activity-item__desc">Surface hierarchy recalibrated</div>
+              </div>
+              <span class="mn-activity-item__time">09:20</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ DATA WALL ═══════ -->
+    <div class="mn-data-wall">
+      <div class="mn-data-wall__header">
+        <span class="mn-label" data-i18n="dashboard.table_label">RECENT WORKS</span>
+        <a href="gallery.html" style="font-size:var(--t-label);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;text-decoration:underline;color:var(--on-surface)" data-i18n="dashboard.view_all">VIEW ALL</a>
+      </div>
+      <table class="mn-data-table">
+        <thead>
+          <tr>
+            <th data-i18n="dashboard.th_id">ID</th>
+            <th data-i18n="dashboard.th_name">NAME</th>
+            <th data-i18n="dashboard.th_series">SERIES</th>
+            <th data-i18n="dashboard.th_status">STATUS</th>
+            <th data-i18n="dashboard.th_date">DATE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mn-mono">MN-100</td>
+            <td style="font-weight:600">Void Intersection</td>
+            <td class="mn-mono">GEOMETRIC</td>
+            <td><span class="mn-status">ACTIVE 100%</span></td>
+            <td class="mn-mono">2026-03-30</td>
+          </tr>
+          <tr>
+            <td class="mn-mono">MN-099</td>
+            <td style="font-weight:600">Parallel Lines XIV</td>
+            <td class="mn-mono">LINEAR</td>
+            <td><span class="mn-status">ACTIVE 100%</span></td>
+            <td class="mn-mono">2026-03-29</td>
+          </tr>
+          <tr>
+            <td class="mn-mono">MN-098</td>
+            <td style="font-weight:600">Radial Decay III</td>
+            <td class="mn-mono">RADIAL</td>
+            <td><span class="mn-status">PENDING 62%</span></td>
+            <td class="mn-mono">2026-03-28</td>
+          </tr>
+          <tr>
+            <td class="mn-mono">MN-097</td>
+            <td style="font-weight:600">Grid Erosion</td>
+            <td class="mn-mono">ORGANIC</td>
+            <td><span class="mn-status">ACTIVE 100%</span></td>
+            <td class="mn-mono">2026-03-27</td>
+          </tr>
+          <tr>
+            <td class="mn-mono">MN-096</td>
+            <td style="font-weight:600">Tonal Shift VII</td>
+            <td class="mn-mono">ABSTRACT</td>
+            <td><span class="mn-status">ARCHIVED 0%</span></td>
+            <td class="mn-mono">2026-03-26</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+  <script>
+  (function() {
+    'use strict';
+    var el = document.getElementById('mn-live-clock');
+    if (!el) return;
+    function tick() {
+      var now = new Date();
+      el.textContent = String(now.getHours()).padStart(2,'0') + ':' +
+                        String(now.getMinutes()).padStart(2,'0') + ':' +
+                        String(now.getSeconds()).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+  </script>
+</body>
+</html>

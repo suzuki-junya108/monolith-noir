@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .mn-settings-body { padding: var(--sp-5); }
+    .mn-settings-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-3);
+    }
+    .mn-setting-group {
+      background: var(--surface-container-lowest);
+      padding: var(--sp-4);
+      margin-bottom: var(--sp-3);
+    }
+    .mn-setting-group__title {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--sp-3);
+      padding-bottom: var(--sp-2);
+      /* No-Line Rule: surface shift */
+      background: var(--surface-container-lowest);
+    }
+    .mn-tone-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-2);
+    }
+    .mn-tone-card {
+      padding: var(--sp-3);
+      cursor: pointer;
+      background: var(--surface);
+      transition: background var(--dur-fast) var(--ease-default);
+    }
+    .mn-tone-card:hover { background: var(--surface-container-high); }
+    .mn-tone-card--active { background: var(--surface-container-lowest); }
+    .mn-tone-card__swatches {
+      display: flex;
+      gap: 4px;
+      margin-bottom: var(--sp-2);
+    }
+    .mn-tone-card__swatch {
+      width: 16px;
+      height: 16px;
+    }
+    .mn-tone-card__name {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .mn-tone-card__desc {
+      font-size: 11px;
+      color: var(--on-surface-subtle);
+      line-height: 1.4;
+    }
+    .mn-preview-panel {
+      background: var(--surface-container-lowest);
+      padding: var(--sp-4);
+      position: sticky;
+      top: var(--sp-4);
+    }
+    .mn-preview-mini {
+      background: var(--surface);
+      padding: var(--sp-3);
+      margin-top: var(--sp-3);
+    }
+    .mn-preview-hero {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .mn-preview-hero span {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0 4px;
+    }
+    .mn-preview-swatches {
+      display: flex;
+      gap: 4px;
+      margin-top: var(--sp-2);
+    }
+    .mn-preview-swatch {
+      flex: 1;
+      height: 24px;
+    }
+    .mn-preview-btn {
+      display: inline-flex;
+      padding: 8px 16px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      background: var(--primary);
+      color: #FFFFFF;
+      margin-top: var(--sp-2);
+    }
+    .mn-about-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--sp-1) 0;
+      font-size: var(--t-body);
+      /* No-Line Rule: alternate surface background for visual rhythm */
+    }
+    .mn-about-row:nth-child(even) {
+      background: var(--surface);
+      padding: var(--sp-1) var(--sp-1);
+    }
+    .mn-about-key {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--on-surface-subtle);
+    }
+    .mn-about-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .mn-type-preview {
+      margin-top: var(--sp-3);
+    }
+    .mn-type-preview__row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-3);
+      padding: var(--sp-1) 0;
+    }
+    .mn-type-preview__label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--on-surface-subtle);
+      min-width: 60px;
+    }
+
+    @media (max-width: 900px) {
+      .mn-settings-row { grid-template-columns: 1fr; }
+      .mn-settings-body { padding: var(--sp-3); }
+    }
+
+    @media (max-width: 480px) {
+      .mn-settings-body { padding: var(--sp-2); }
+      .mn-tone-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="settings">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- PAGE HEADER -->
+    <div class="mn-page-header">
+      <div>
+        <h1 class="mn-page-title" data-i18n="settings_page.title">SETTINGS</h1>
+        <p class="mn-page-sub" data-i18n="settings_page.subtitle">System configuration — changes apply globally</p>
+      </div>
+      <a href="docs.html" class="mn-btn mn-btn--outline" data-i18n="settings_page.docs_button">DOCS <svg class="mn-icon mn-icon--stroke" aria-hidden="true"><use href="#mn-icon-arrow-right"></use></svg></a>
+    </div>
+
+    <div class="mn-settings-body">
+      <div class="mn-settings-row">
+
+        <!-- LEFT: Configuration -->
+        <div>
+
+          <!-- TONE MODE -->
+          <div class="mn-setting-group">
+            <div class="mn-setting-group__title" data-i18n="settings_page.tone_mode_title">TONE MODE</div>
+            <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-bottom:var(--sp-3);line-height:1.6">
+              <span data-i18n="settings_page.tone_mode_desc">Controls which greyscale accent is active across the system. Changes are saved to localStorage and persist across page loads.</span>
+            </p>
+
+            <div class="mn-tone-cards" role="radiogroup" aria-label="Tone mode selection">
+
+              <div class="mn-tone-card" data-mode="monolith" tabindex="0"
+                   role="radio" aria-label="Monolith: Pure black">
+                <div class="mn-tone-card__swatches">
+                  <span class="mn-tone-card__swatch" style="background:#1B1B1B" aria-hidden="true"></span>
+                </div>
+                <span class="mn-tone-card__name" data-i18n="settings_page.tone_monolith_name">MONOLITH</span>
+                <span class="mn-tone-card__desc" data-i18n="settings_page.tone_monolith_desc">Pure black accent. Maximum authority and void-form contrast. The default brutalist expression.</span>
+              </div>
+
+              <div class="mn-tone-card" data-mode="charcoal" tabindex="0"
+                   role="radio" aria-label="Charcoal: Soft dark">
+                <div class="mn-tone-card__swatches">
+                  <span class="mn-tone-card__swatch" style="background:#2C2C2C" aria-hidden="true"></span>
+                  <span class="mn-tone-card__swatch" style="background:#3A3A3A" aria-hidden="true"></span>
+                </div>
+                <span class="mn-tone-card__name" data-i18n="settings_page.tone_charcoal_name">CHARCOAL</span>
+                <span class="mn-tone-card__desc" data-i18n="settings_page.tone_charcoal_desc">Softer dark accent. Reduced contrast for extended reading. Warmer gallery atmosphere.</span>
+              </div>
+
+              <div class="mn-tone-card" data-mode="slate" tabindex="0"
+                   role="radio" aria-label="Slate: Mid-tone">
+                <div class="mn-tone-card__swatches">
+                  <span class="mn-tone-card__swatch" style="background:#4A4A4A" aria-hidden="true"></span>
+                  <span class="mn-tone-card__swatch" style="background:#6B6B6B" aria-hidden="true"></span>
+                </div>
+                <span class="mn-tone-card__name" data-i18n="settings_page.tone_slate_name">SLATE</span>
+                <span class="mn-tone-card__desc" data-i18n="settings_page.tone_slate_desc">Mid-tone greyscale. Architectural subtlety. Ideal for content-heavy layouts with less visual weight.</span>
+              </div>
+
+              <div class="mn-tone-card" data-mode="gradient" tabindex="0"
+                   role="radio" aria-label="Gradient: Full greyscale spectrum">
+                <div class="mn-tone-card__swatches">
+                  <span class="mn-tone-card__swatch" style="background:#1B1B1B" aria-hidden="true"></span>
+                  <span class="mn-tone-card__swatch" style="background:#4A4A4A" aria-hidden="true"></span>
+                  <span class="mn-tone-card__swatch" style="background:#6B6B6B" aria-hidden="true"></span>
+                  <span class="mn-tone-card__swatch" style="background:#8A8A8A" aria-hidden="true"></span>
+                  <span class="mn-tone-card__swatch" style="background:#C0C0C0" aria-hidden="true"></span>
+                </div>
+                <span class="mn-tone-card__name" data-i18n="settings_page.tone_gradient_name">GRADIENT</span>
+                <span class="mn-tone-card__desc" data-i18n="settings_page.tone_gradient_desc">Full greyscale spectrum across all 6 accent slots. Maximum tonal variety for multi-category content.</span>
+              </div>
+
+            </div><!-- /tone-cards -->
+          </div>
+
+          <!-- TYPOGRAPHY PREVIEW -->
+          <div class="mn-setting-group">
+            <div class="mn-setting-group__title" data-i18n="settings_page.type_preview_title">TYPOGRAPHY PREVIEW</div>
+            <div class="mn-type-preview">
+              <div class="mn-type-preview__row">
+                <span class="mn-type-preview__label">HERO</span>
+                <span style="font-size:var(--t-display);font-weight:700;letter-spacing:-0.02em;line-height:1">Aa</span>
+              </div>
+              <div class="mn-type-preview__row">
+                <span class="mn-type-preview__label">3XL</span>
+                <span style="font-size:var(--t-display);font-weight:700;letter-spacing:-0.02em">Display</span>
+              </div>
+              <div class="mn-type-preview__row">
+                <span class="mn-type-preview__label">XL</span>
+                <span style="font-size:var(--t-metric-sm);font-weight:700">Section Title</span>
+              </div>
+              <div class="mn-type-preview__row">
+                <span class="mn-type-preview__label">BASE</span>
+                <span style="font-size:var(--t-body);line-height:1.5">Body copy at base size</span>
+              </div>
+              <div class="mn-type-preview__row">
+                <span class="mn-type-preview__label">XS</span>
+                <span style="font-size:var(--t-label);font-weight:700;letter-spacing:0.15em;text-transform:uppercase">EDITORIAL LABEL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SYSTEM INFO -->
+          <div class="mn-setting-group">
+            <div class="mn-setting-group__title" data-i18n="settings_page.system_info_title">SYSTEM INFO</div>
+            <div class="mn-about-row">
+              <span class="mn-about-key" data-i18n="settings_page.info_version_label">VERSION</span>
+              <span class="mn-about-val" data-i18n="settings_page.info_version_val">Monolith Noir v1.0</span>
+            </div>
+            <div class="mn-about-row">
+              <span class="mn-about-key" data-i18n="settings_page.info_type_label">TYPE SCALE</span>
+              <span class="mn-about-val" data-i18n="settings_page.info_type_val">Staccato rhythm</span>
+            </div>
+            <div class="mn-about-row">
+              <span class="mn-about-key" data-i18n="settings_page.info_spacing_label">SPACING BASE</span>
+              <span class="mn-about-val" data-i18n="settings_page.info_spacing_val">8px grid</span>
+            </div>
+            <div class="mn-about-row">
+              <span class="mn-about-key" data-i18n="settings_page.info_radius_label">BORDER RADIUS</span>
+              <span class="mn-about-val" data-i18n="settings_page.info_radius_val">0px (strict)</span>
+            </div>
+            <div class="mn-about-row">
+              <span class="mn-about-key" data-i18n="settings_page.info_font_label">FONT</span>
+              <span class="mn-about-val" data-i18n="settings_page.info_font_val">Inter</span>
+            </div>
+            <div class="mn-about-row">
+              <span class="mn-about-key" data-i18n="settings_page.info_concept_label">CONCEPT</span>
+              <span class="mn-about-val" data-i18n="settings_page.info_concept_val">The Brutalist Gallery</span>
+            </div>
+            <div class="mn-about-row">
+              <span class="mn-about-key" data-i18n="settings_page.info_palette_label">PALETTE</span>
+              <span class="mn-about-val" data-i18n="settings_page.info_palette_val">Monochromatic only</span>
+            </div>
+          </div>
+
+          <a href="index.html" class="mn-btn mn-btn--primary" style="width:100%;justify-content:center" data-i18n="settings_page.back_to_landing">
+            <svg class="mn-icon mn-icon--stroke" aria-hidden="true"><use href="#mn-icon-arrow-left"></use></svg> BACK TO LANDING
+          </a>
+
+        </div>
+
+        <!-- RIGHT: Live Preview -->
+        <div>
+          <div class="mn-preview-panel">
+            <span class="mn-label" data-i18n="settings_page.live_preview_label">LIVE PREVIEW</span>
+            <p style="font-size:11px;color:var(--on-surface-subtle);margin-top:4px;margin-bottom:var(--sp-3)">
+              <span data-i18n="settings_page.live_preview_desc">Updates instantly as you select a tone mode</span>
+            </p>
+
+            <div class="mn-preview-mini">
+              <div class="mn-preview-hero">
+                MONOLITH <span>NOIR</span>
+              </div>
+
+              <div class="mn-preview-swatches" id="mn-preview-swatches">
+                <div class="mn-preview-swatch" style="background:var(--primary)"></div>
+                <div class="mn-preview-swatch" style="background:var(--primary)"></div>
+                <div class="mn-preview-swatch" style="background:var(--primary)"></div>
+                <div class="mn-preview-swatch" style="background:var(--primary)"></div>
+                <div class="mn-preview-swatch" style="background:var(--primary)"></div>
+                <div class="mn-preview-swatch" style="background:var(--primary)"></div>
+              </div>
+
+              <div style="margin-top:var(--sp-3);display:flex;gap:var(--sp-2);flex-wrap:wrap">
+                <span class="mn-tag" data-i18n="settings_page.preview_tag_active">ACTIVE</span>
+                <span class="mn-tag " data-i18n="settings_page.preview_tag_status">STATUS</span>
+                <span class="mn-tag " data-i18n="settings_page.preview_tag_meta">META</span>
+              </div>
+
+              <div style="margin-top:var(--sp-3);display:flex;gap:var(--sp-2)">
+                <button class="mn-btn mn-btn--primary mn-btn--sm" data-i18n="settings_page.preview_btn_primary">PRIMARY</button>
+                <button class="mn-btn mn-btn--outline mn-btn--sm" data-i18n="settings_page.preview_btn_outline">OUTLINE</button>
+              </div>
+
+              <div class="mn-preview-btn" data-i18n="settings_page.preview_explore_button">EXPLORE SYSTEM <svg class="mn-icon mn-icon--stroke" aria-hidden="true"><use href="#mn-icon-arrow-right"></use></svg></div>
+            </div>
+
+            <div style="margin-top:var(--sp-3)">
+              <span class="mn-label" id="mn-tone-display" data-i18n="settings_page.current_tone_label">CURRENT: MONOLITH</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /settings-body -->
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+  <script>
+    // Sync tone card active state with current mode
+    function syncToneCards(mode) {
+      document.querySelectorAll('.mn-tone-card').forEach(function(card) {
+        card.classList.toggle('mn-tone-card--active', card.getAttribute('data-mode') === mode);
+        card.setAttribute('aria-checked', card.getAttribute('data-mode') === mode ? 'true' : 'false');
+      });
+      var display = document.getElementById('mn-tone-display');
+      if (display) display.textContent = 'CURRENT: ' + mode.toUpperCase();
+    }
+
+    // Card click handler
+    document.querySelectorAll('.mn-tone-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var mode = card.getAttribute('data-mode');
+        if (window.MonolithNoir) window.MonolithNoir.setTone(mode);
+        syncToneCards(mode);
+      });
+      card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+
+    // Init
+    function init() {
+      var mode = window.MonolithNoir ? window.MonolithNoir.getTone() : 'monolith';
+      syncToneCards(mode);
+    }
+
+    // Wait for nav.js to run
+    setTimeout(init, 50);
+  </script>
+</body>
+</html>

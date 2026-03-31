@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ── The Viewing Room ── */
+
+    .mn-detail-nav {
+      padding: var(--sp-3) var(--sp-5);
+      background: var(--surface-container-lowest);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mn-detail-nav__back {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      color: var(--on-surface);
+    }
+
+    .mn-detail-nav__id {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-detail {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      min-height: 80vh;
+    }
+
+    /* Artwork: sticky large view */
+    .mn-detail__artwork {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--surface-container-highest);
+    }
+
+    /* Sidebar: pure white with generous padding */
+    .mn-detail__sidebar {
+      background: var(--surface-container-lowest);
+      padding: var(--sp-6) var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .mn-detail__id {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      font-weight: 700;
+      color: var(--on-surface-disabled);
+      letter-spacing: 0.05em;
+    }
+
+    .mn-detail__title {
+      font-size: var(--t-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .mn-detail__desc {
+      font-size: var(--t-body);
+      line-height: 1.8;
+      color: var(--on-surface-variant);
+    }
+
+    /* Metadata: alternating surface tones (No-Line Rule) */
+    .mn-detail__meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mn-detail__meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--sp-2);
+    }
+
+    .mn-detail__meta-row:nth-child(odd) {
+      background: var(--surface);
+    }
+
+    .mn-detail__meta-row:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+
+    .mn-detail__meta-key {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-detail__meta-val {
+      font-family: var(--font-mono);
+      font-size: var(--t-body);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Related works grid */
+    .mn-detail__related {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-1);
+    }
+
+    .mn-detail__related-item {
+      aspect-ratio: 1 / 1;
+      background: var(--surface-container-highest);
+      display: block;
+      transition: opacity var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-detail__related-item:hover {
+      opacity: 0.75;
+    }
+
+    .mn-detail__cta {
+      display: block;
+      width: 100%;
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .mn-detail {
+        grid-template-columns: 1fr;
+      }
+      .mn-detail__artwork {
+        position: relative;
+        height: 60vw;
+      }
+      .mn-detail__sidebar {
+        padding: var(--sp-4) var(--sp-3);
+      }
+    }
+  </style>
+</head>
+<body data-page="gallery-detail">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- ── Navigation Bar ── -->
+    <div class="mn-detail-nav">
+      <a href="gallery.html" class="mn-detail-nav__back" data-i18n="detail.back">BACK TO GALLERY</a>
+      <span class="mn-detail-nav__id" id="mn-detail-page-id">MN-001</span>
+    </div>
+
+    <!-- ── Two-Column Layout ── -->
+    <div class="mn-detail">
+
+      <!-- Artwork (sticky) -->
+      <div class="mn-detail__artwork mn-art-1" id="mn-detail-artwork"></div>
+
+      <!-- Sidebar -->
+      <div class="mn-detail__sidebar">
+        <div class="mn-detail__id" id="mn-detail-id">MN-001</div>
+        <h2 class="mn-detail__title" id="mn-detail-title" data-i18n="detail.default_title">Diagonal Split</h2>
+        <p class="mn-detail__desc" id="mn-detail-desc" data-i18n="detail.default_desc">A study in diagonal bisection. The composition divides the canvas into two equal masses of black and white, creating maximum contrast along a single axis. The 135-degree angle introduces dynamic tension while maintaining geometric purity.</p>
+
+        <div>
+          <span class="mn-label" data-i18n="detail.metadata_label">METADATA</span>
+        </div>
+
+        <div class="mn-detail__meta">
+          <div class="mn-detail__meta-row">
+            <span class="mn-detail__meta-key" data-i18n="detail.meta_category">CATEGORY</span>
+            <span class="mn-detail__meta-val" id="mn-detail-cat">GEOMETRIC</span>
+          </div>
+          <div class="mn-detail__meta-row">
+            <span class="mn-detail__meta-key" data-i18n="detail.meta_technique">TECHNIQUE</span>
+            <span class="mn-detail__meta-val" id="mn-detail-technique">CSS GRADIENT</span>
+          </div>
+          <div class="mn-detail__meta-row">
+            <span class="mn-detail__meta-key" data-i18n="detail.meta_palette">PALETTE</span>
+            <span class="mn-detail__meta-val" id="mn-detail-palette">2 TONES</span>
+          </div>
+          <div class="mn-detail__meta-row">
+            <span class="mn-detail__meta-key" data-i18n="detail.meta_ratio">ASPECT RATIO</span>
+            <span class="mn-detail__meta-val">1:1</span>
+          </div>
+          <div class="mn-detail__meta-row">
+            <span class="mn-detail__meta-key" data-i18n="detail.meta_created">CREATED</span>
+            <span class="mn-detail__meta-val" id="mn-detail-date">2026-03-01</span>
+          </div>
+          <div class="mn-detail__meta-row">
+            <span class="mn-detail__meta-key" data-i18n="detail.meta_series">SERIES</span>
+            <span class="mn-detail__meta-val" id="mn-detail-series">FOUNDATIONS</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="mn-label" data-i18n="detail.related_label">RELATED WORKS</span>
+        </div>
+
+        <div class="mn-detail__related" id="mn-detail-related">
+          <!-- Populated by script -->
+        </div>
+
+        <a href="gallery.html" class="mn-detail__cta" data-i18n="detail.view_all">VIEW ALL WORKS</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+
+  <script>
+  (function() {
+    'use strict';
+
+    var CATEGORIES = ['geometric', 'organic', 'linear', 'radial', 'conic', 'grid', 'abstract'];
+    var TECHNIQUES = ['CSS GRADIENT', 'REPEATING GRADIENT', 'RADIAL GRADIENT', 'CONIC GRADIENT', 'MULTI-LAYER', 'PATTERN TILE', 'COMPOSITE'];
+    var PALETTES = ['2 TONES', '3 TONES', '4 TONES', '5 TONES', '2 TONES', '3 TONES', '4 TONES'];
+    var SERIES_LIST = ['FOUNDATIONS', 'EROSION', 'PARALLEL', 'ORBITAL', 'SPECTRUM', 'LATTICE', 'ENTROPY'];
+    var NAMES = [
+      'Diagonal Split', 'Vertical Bars', 'Circle Core', 'Conic Sweep', 'Tri-Band',
+      'Diagonal Hatch', 'Dual Dots', 'Half Divide', 'Checkerboard', 'Gradient Fall',
+      'Fine Grid', 'Concentric Rings', 'Houndstooth', 'Dark Conic', 'Neon Grid',
+      'Triple Dots', 'Wave Bands', 'Quarter Blocks', 'Diagonal Lines', 'Polar Caps',
+      'Wire Grid', 'Quadrant Split', 'Diagonal Band', 'Side Arcs', 'Cross Check',
+      'Hex Pattern', 'Fine Lines', 'Ghost Rings', 'Chevron Cut', 'Diamond Mesh',
+      'Hex Wheel', 'Dual Gradient', 'Radial Glow', 'Vertical Half', 'Corner Blocks',
+      'Target Rings', 'Parallel Stripes', 'Dual Nodes', 'Dark Sweep', 'Zigzag Layer',
+      'Right Half', 'Radial Pulse', 'Steep Lines', 'Corner Arcs', 'Cross Quadrant',
+      'Band Split', 'Dense Grid', 'Dot Matrix', 'Slant Cut', 'Conic Noise',
+      'Arrow Fold', 'Arc Glow', 'Thin Stripes', 'Quarter Turn', 'Vertical Bars Alt',
+      'Double Ring', 'Candy Stripe', 'Overlap Planes', 'Triangle Dots', 'Hex Wheel Alt',
+      'Horizontal Split', 'Spiral Pulse', 'Cross Hatch Alt', 'Star Burst', 'Octagon Grid',
+      'Vertical Bands', 'Dot Field', 'Ribbon Lines', 'Diagonal Wedge', 'Conic Burst',
+      'Radial Glow Alt', 'X Cross', 'Stripe Gradient', 'Asymmetric Arcs', 'Dark Conic Alt',
+      'Barcode', 'Dot Ring', 'Ribbon Fold', 'Arc Stack', 'Corner Quadrants',
+      'Diagonal Stripe', 'Frame Band', 'Multi Ring', 'Grid Overlay', 'Diamond Tile',
+      'Dot Cluster', 'Quarter Shade', 'Center Band', 'Diagonal Weave', 'Arc Sweep',
+      'Conic Fade', 'Stripe Columns', 'Diamond Array', 'Dot Grid Dense', 'Diagonal Mirror',
+      'Conic Segments', 'Grid Lines', 'Polar Discs', 'Stripe Contrast', 'Final Pattern'
+    ];
+
+    var DESCS = {
+      geometric: 'A geometric composition exploring the interplay of rigid forms and precise angles. The pattern creates visual tension through mathematical relationships between shapes.',
+      organic: 'An organic study in natural flow and gradual transitions. Soft boundaries and overlapping forms create depth without sharp delineation.',
+      linear: 'A linear investigation of parallel and intersecting lines. Repetition and spacing create rhythm across the composition surface.',
+      radial: 'A radial exploration emanating from central or offset focal points. Concentric forms create depth and draw the eye inward.',
+      conic: 'A conic gradient study creating rotational symmetry and angular divisions. The sweep of tones around a point generates dynamic movement.',
+      grid: 'A grid-based pattern utilizing regular intervals and intersections. The underlying structure provides order while variations introduce visual interest.',
+      abstract: 'An abstract composition defying strict categorization. Multiple techniques combine to create unexpected visual relationships.'
+    };
+
+    var params = new URLSearchParams(window.location.search);
+    var itemId = parseInt(params.get('id'), 10) || 1;
+    if (itemId < 1) itemId = 1;
+    if (itemId > 100) itemId = 100;
+
+    var idStr = 'MN-' + String(itemId).padStart(3, '0');
+    var catIndex = (itemId - 1) % CATEGORIES.length;
+    var cat = CATEGORIES[catIndex];
+    var name = NAMES[itemId - 1] || 'Pattern ' + itemId;
+    var technique = TECHNIQUES[catIndex];
+    var palette = PALETTES[catIndex];
+    var series = SERIES_LIST[catIndex];
+
+    var baseDate = new Date(2026, 0, 1);
+    baseDate.setDate(baseDate.getDate() + itemId - 1);
+    var dateStr = baseDate.toISOString().slice(0, 10);
+
+    document.title = 'MONOLITH NOIR \u2014 ' + name;
+
+    var artworkEl = document.getElementById('mn-detail-artwork');
+    if (artworkEl) artworkEl.className = 'mn-detail__artwork mn-art-' + itemId;
+
+    var pageIdEl = document.getElementById('mn-detail-page-id');
+    if (pageIdEl) pageIdEl.textContent = idStr;
+
+    var idEl = document.getElementById('mn-detail-id');
+    if (idEl) idEl.textContent = idStr;
+
+    var titleEl = document.getElementById('mn-detail-title');
+    if (titleEl) titleEl.textContent = name;
+
+    var descEl = document.getElementById('mn-detail-desc');
+    if (descEl) descEl.textContent = DESCS[cat] || DESCS.abstract;
+
+    var catEl = document.getElementById('mn-detail-cat');
+    if (catEl) catEl.textContent = cat.toUpperCase();
+
+    var techEl = document.getElementById('mn-detail-technique');
+    if (techEl) techEl.textContent = technique;
+
+    var palEl = document.getElementById('mn-detail-palette');
+    if (palEl) palEl.textContent = palette;
+
+    var dateEl = document.getElementById('mn-detail-date');
+    if (dateEl) dateEl.textContent = dateStr;
+
+    var seriesEl = document.getElementById('mn-detail-series');
+    if (seriesEl) seriesEl.textContent = series;
+
+    var relatedContainer = document.getElementById('mn-detail-related');
+    if (relatedContainer) {
+      var relatedIds = [];
+      for (var r = 1; r <= 100 && relatedIds.length < 3; r++) {
+        if (r !== itemId && (r - 1) % CATEGORIES.length === catIndex) {
+          relatedIds.push(r);
+        }
+      }
+      while (relatedIds.length < 3) {
+        var fallback = (itemId % 100) + relatedIds.length + 1;
+        if (relatedIds.indexOf(fallback) === -1) relatedIds.push(fallback);
+      }
+
+      relatedIds.forEach(function(rid) {
+        var link = document.createElement('a');
+        link.href = 'gallery-detail.html?id=' + rid;
+        link.className = 'mn-detail__related-item mn-art-' + rid;
+        link.setAttribute('aria-label', 'View pattern MN-' + String(rid).padStart(3, '0'));
+        relatedContainer.appendChild(link);
+      });
+    }
+
+  })();
+  </script>
+</body>
+</html>

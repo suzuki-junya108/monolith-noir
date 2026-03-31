@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="profile">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- Page Header with Avatar -->
+    <div class="mn-page-header" style="gap:var(--sp-3);">
+      <div style="display:flex;align-items:center;gap:var(--sp-3);">
+        <div class="mn-avatar mn-avatar--xl">KT</div>
+        <div>
+          <h1 class="mn-page-title" data-i18n="profile.name">KURO TANAKA</h1>
+          <p class="mn-page-sub" data-i18n="profile.handle">@kuro.void</p>
+        </div>
+      </div>
+      <a href="settings.html" class="mn-btn mn-btn--outline mn-btn--sm" data-i18n="profile.edit_settings">SETTINGS</a>
+    </div>
+
+    <!-- Profile Info + Stats -->
+    <section class="mn-section">
+      <div class="mn-bento mn-bento--2col" style="align-items:start;">
+
+        <!-- Profile Info Card -->
+        <div class="mn-cell">
+          <span class="mn-label" data-i18n="profile.info_label">PROFILE</span>
+          <div style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-2);">
+            <div>
+              <span class="mn-label" style="font-size:9px;" data-i18n="profile.bio_label">BIO</span>
+              <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-top:4px;line-height:1.6;" data-i18n="profile.bio">Brutalist design practitioner. Exploring the boundary between void and form. Monochromatic minimalist. Tokyo-based.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);">
+              <div>
+                <span class="mn-label" style="font-size:9px;" data-i18n="profile.location_label">LOCATION</span>
+                <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-top:4px;" data-i18n="profile.location">Tokyo, Japan</p>
+              </div>
+              <div>
+                <span class="mn-label" style="font-size:9px;" data-i18n="profile.joined_label">JOINED</span>
+                <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-top:4px;" data-i18n="profile.joined">March 2024</p>
+              </div>
+              <div>
+                <span class="mn-label" style="font-size:9px;" data-i18n="profile.role_label">ROLE</span>
+                <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-top:4px;" data-i18n="profile.role">Creator</p>
+              </div>
+              <div>
+                <span class="mn-label" style="font-size:9px;" data-i18n="profile.status_label">STATUS</span>
+                <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-top:4px;" data-i18n="profile.status">Active</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div style="display:flex;flex-direction:column;gap:var(--sp-3);">
+          <div class="mn-bento mn-bento--2col">
+            <div class="mn-stat">
+              <span class="mn-stat__label" data-i18n="profile.stat_works">WORKS</span>
+              <span class="mn-stat__value">147</span>
+              <span class="mn-stat__delta mn-stat__delta--up" data-i18n="profile.stat_works_delta">+12 this month</span>
+              <div class="mn-stat__accent-line"></div>
+            </div>
+            <div class="mn-stat">
+              <span class="mn-stat__label" data-i18n="profile.stat_series">SERIES</span>
+              <span class="mn-stat__value">8</span>
+              <span class="mn-stat__delta" data-i18n="profile.stat_series_delta">2 active</span>
+              <div class="mn-stat__accent-line"></div>
+            </div>
+            <div class="mn-stat">
+              <span class="mn-stat__label" data-i18n="profile.stat_followers">FOLLOWERS</span>
+              <span class="mn-stat__value">2.4K</span>
+              <span class="mn-stat__delta mn-stat__delta--up" data-i18n="profile.stat_followers_delta">+340 this month</span>
+              <div class="mn-stat__accent-line"></div>
+            </div>
+            <div class="mn-stat">
+              <span class="mn-stat__label" data-i18n="profile.stat_views">TOTAL VIEWS</span>
+              <span class="mn-stat__value">89K</span>
+              <span class="mn-stat__delta mn-stat__delta--up" data-i18n="profile.stat_views_delta">+8.2K this month</span>
+              <div class="mn-stat__accent-line"></div>
+            </div>
+          </div>
+
+          <!-- Engagement bar chart -->
+          <div class="mn-cell">
+            <span class="mn-label" data-i18n="profile.engagement_label">ENGAGEMENT</span>
+            <div class="mn-chart" style="margin-top:var(--sp-2);">
+              <div class="mn-chart__row">
+                <span class="mn-chart__label" data-i18n="profile.chart_views">VIEWS</span>
+                <div class="mn-chart__track"><div class="mn-chart__bar" style="width:92%;"></div></div>
+                <span class="mn-chart__val">92%</span>
+              </div>
+              <div class="mn-chart__row">
+                <span class="mn-chart__label" data-i18n="profile.chart_saves">SAVES</span>
+                <div class="mn-chart__track"><div class="mn-chart__bar mn-chart__bar--a3" style="width:67%;"></div></div>
+                <span class="mn-chart__val">67%</span>
+              </div>
+              <div class="mn-chart__row">
+                <span class="mn-chart__label" data-i18n="profile.chart_shares">SHARES</span>
+                <div class="mn-chart__track"><div class="mn-chart__bar mn-chart__bar--a5" style="width:41%;"></div></div>
+                <span class="mn-chart__val">41%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Activity Feed -->
+    <section class="mn-section">
+      <div class="mn-section-header">
+        <span class="mn-label" data-i18n="profile.activity_label">RECENT ACTIVITY</span>
+        <button class="mn-btn mn-btn--text mn-btn--sm" data-i18n="profile.view_all">VIEW ALL</button>
+      </div>
+
+      <div class="mn-cell" style="padding:0;">
+        <div class="mn-feed">
+          <div class="mn-feed__item">
+            <div class="mn-feed__dot"></div>
+            <div class="mn-feed__content">
+              <div class="mn-feed__title" data-i18n="profile.activity_1_title">Published "Void Study #47"</div>
+              <div class="mn-feed__desc" data-i18n="profile.activity_1_desc">New work added to the Geometric Absence series</div>
+            </div>
+            <span class="mn-feed__time">2h ago</span>
+          </div>
+          <div class="mn-feed__item">
+            <div class="mn-feed__dot mn-feed__dot--a2"></div>
+            <div class="mn-feed__content">
+              <div class="mn-feed__title" data-i18n="profile.activity_2_title">Reached 2,400 followers</div>
+              <div class="mn-feed__desc" data-i18n="profile.activity_2_desc">Milestone reached on profile</div>
+            </div>
+            <span class="mn-feed__time">1d ago</span>
+          </div>
+          <div class="mn-feed__item">
+            <div class="mn-feed__dot"></div>
+            <div class="mn-feed__content">
+              <div class="mn-feed__title" data-i18n="profile.activity_3_title">Updated series "Monolith Forms"</div>
+              <div class="mn-feed__desc" data-i18n="profile.activity_3_desc">Added 3 new works, reordered sequence</div>
+            </div>
+            <span class="mn-feed__time">3d ago</span>
+          </div>
+          <div class="mn-feed__item">
+            <div class="mn-feed__dot mn-feed__dot--a3"></div>
+            <div class="mn-feed__content">
+              <div class="mn-feed__title" data-i18n="profile.activity_4_title">Featured in Weekly Picks</div>
+              <div class="mn-feed__desc" data-i18n="profile.activity_4_desc">Work "Absence #12" selected by curators</div>
+            </div>
+            <span class="mn-feed__time">5d ago</span>
+          </div>
+          <div class="mn-feed__item">
+            <div class="mn-feed__dot"></div>
+            <div class="mn-feed__content">
+              <div class="mn-feed__title" data-i18n="profile.activity_5_title">Published "Grid Tension III"</div>
+              <div class="mn-feed__desc" data-i18n="profile.activity_5_desc">Added to the Structural series</div>
+            </div>
+            <span class="mn-feed__time">1w ago</span>
+          </div>
+          <div class="mn-feed__item">
+            <div class="mn-feed__dot mn-feed__dot--a2"></div>
+            <div class="mn-feed__content">
+              <div class="mn-feed__title" data-i18n="profile.activity_6_title">Profile updated</div>
+              <div class="mn-feed__desc" data-i18n="profile.activity_6_desc">Bio and location information changed</div>
+            </div>
+            <span class="mn-feed__time">2w ago</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

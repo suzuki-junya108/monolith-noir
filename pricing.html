@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Pricing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ── The Gallery Admission ── */
+
+    .mn-pricing-header {
+      padding: var(--sp-6) var(--sp-5) var(--sp-4);
+      background: var(--surface-container-lowest);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .mn-pricing-header__title {
+      font-size: var(--t-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .mn-pricing-header__sub {
+      font-size: var(--t-body);
+      color: var(--on-surface-variant);
+      margin-top: var(--sp-1);
+    }
+
+    /* Pricing Grid */
+    .mn-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      padding: var(--sp-5);
+      align-items: start;
+    }
+
+    .mn-pricing-tier {
+      padding: var(--sp-5) var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      min-height: 520px;
+    }
+
+    /* Tier backgrounds: Void-and-Form pattern */
+    .mn-pricing-tier--light {
+      background: var(--surface-container-lowest);
+      color: var(--on-surface);
+    }
+
+    .mn-pricing-tier--void {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .mn-pricing-tier__index {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .mn-pricing-tier__name {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: var(--sp-2);
+    }
+
+    .mn-pricing-tier__price {
+      margin: var(--sp-3) 0;
+    }
+
+    .mn-pricing-tier__amount {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .mn-pricing-tier__period {
+      font-size: var(--t-body);
+      opacity: 0.5;
+      margin-left: 4px;
+    }
+
+    .mn-pricing-tier__desc {
+      font-size: var(--t-body);
+      line-height: 1.6;
+      opacity: 0.7;
+      margin-bottom: var(--sp-4);
+    }
+
+    /* Feature list: no bullets, generous spacing */
+    .mn-pricing-features {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: var(--sp-5);
+      flex: 1;
+    }
+
+    .mn-pricing-features__item {
+      padding: var(--sp-2) 0;
+      font-size: var(--t-body);
+      line-height: 1.4;
+    }
+
+    /* Alternating tones on light tiers */
+    .mn-pricing-tier--light .mn-pricing-features__item:nth-child(even) {
+      background: var(--surface);
+      padding-left: var(--sp-2);
+      padding-right: var(--sp-2);
+    }
+
+    /* Subtle alternation on void tier */
+    .mn-pricing-tier--void .mn-pricing-features__item:nth-child(even) {
+      background: rgba(255, 255, 255, 0.04);
+      padding-left: var(--sp-2);
+      padding-right: var(--sp-2);
+    }
+
+    .mn-pricing-tier__cta {
+      display: block;
+      width: 100%;
+      padding: var(--sp-2) var(--sp-3);
+      font-family: var(--font-body);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: opacity var(--dur-fast) var(--ease-default);
+      margin-top: auto;
+    }
+
+    .mn-pricing-tier__cta:hover {
+      opacity: 0.85;
+    }
+
+    .mn-pricing-tier--light .mn-pricing-tier__cta {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .mn-pricing-tier--void .mn-pricing-tier__cta {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+
+    /* Featured badge */
+    .mn-pricing-tier__badge {
+      display: inline-block;
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px var(--sp-1);
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+
+    .mn-pricing-tier__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* FAQ */
+    .mn-pricing-faq {
+      background: var(--surface-container-high);
+      padding: var(--sp-6) var(--sp-5);
+    }
+
+    .mn-pricing-faq__list {
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      margin-top: var(--sp-4);
+    }
+
+    .mn-pricing-faq__item {
+      padding: var(--sp-3);
+    }
+
+    .mn-pricing-faq__item:nth-child(odd) {
+      background: var(--surface-container-lowest);
+    }
+
+    .mn-pricing-faq__item:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+
+    .mn-pricing-faq__q {
+      font-size: var(--t-body);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .mn-pricing-faq__a {
+      font-size: var(--t-body);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .mn-pricing-grid { grid-template-columns: 1fr; padding: var(--sp-3); }
+      .mn-pricing-tier { min-height: auto; }
+      .mn-pricing-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--sp-2);
+        padding: var(--sp-4) var(--sp-3);
+      }
+    }
+  </style>
+</head>
+<body data-page="pricing">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- Page Header -->
+    <div class="mn-pricing-header">
+      <div>
+        <h1 class="mn-pricing-header__title" data-i18n="pricing.title">PRICING</h1>
+        <p class="mn-pricing-header__sub" data-i18n="pricing.subtitle">Choose your level of darkness</p>
+      </div>
+      <span class="mn-label" data-i18n="pricing.billing_note">BILLED MONTHLY</span>
+    </div>
+
+    <!-- Pricing Grid -->
+    <div class="mn-pricing-grid">
+
+      <!-- Tier 1: VOID (Free) -->
+      <div class="mn-pricing-tier mn-pricing-tier--light">
+        <span class="mn-pricing-tier__index" data-i18n="pricing.tier_free_label">TIER 01</span>
+        <h2 class="mn-pricing-tier__name" data-i18n="pricing.tier_free_name">VOID</h2>
+        <div class="mn-pricing-tier__price">
+          <span class="mn-pricing-tier__amount" data-i18n="pricing.tier_free_price">$0</span>
+          <span class="mn-pricing-tier__period" data-i18n="pricing.tier_free_period">/ forever</span>
+        </div>
+        <p class="mn-pricing-tier__desc" data-i18n="pricing.tier_free_desc">Essential components for personal projects and exploration.</p>
+        <div class="mn-pricing-features">
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_free_f1">Core CSS tokens</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_free_f2">Base components (12)</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_free_f3">Monolith tone mode</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_free_f4">Community support</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_free_f5">MIT License</div>
+        </div>
+        <button class="mn-pricing-tier__cta" data-i18n="pricing.tier_free_cta">GET STARTED</button>
+      </div>
+
+      <!-- Tier 2: FORM ($29/mo) -->
+      <div class="mn-pricing-tier mn-pricing-tier--light">
+        <span class="mn-pricing-tier__index" data-i18n="pricing.tier_pro_label">TIER 02</span>
+        <h2 class="mn-pricing-tier__name" data-i18n="pricing.tier_pro_name">FORM</h2>
+        <div class="mn-pricing-tier__price">
+          <span class="mn-pricing-tier__amount" data-i18n="pricing.tier_pro_price">$29</span>
+          <span class="mn-pricing-tier__period" data-i18n="pricing.tier_pro_period">/ month</span>
+        </div>
+        <p class="mn-pricing-tier__desc" data-i18n="pricing.tier_pro_desc">Full design system for professional teams and commercial products.</p>
+        <div class="mn-pricing-features">
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_pro_f1">All VOID features</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_pro_f2">Full component library (48)</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_pro_f3">All 4 tone modes</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_pro_f4">i18n system (EN/JA)</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_pro_f5">Icon sprite (40+)</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_pro_f6">Priority support</div>
+        </div>
+        <button class="mn-pricing-tier__cta" data-i18n="pricing.tier_pro_cta">SUBSCRIBE</button>
+      </div>
+
+      <!-- Tier 3: MONOLITH ($99/mo) — Featured / The Void -->
+      <div class="mn-pricing-tier mn-pricing-tier--void">
+        <div class="mn-pricing-tier__header">
+          <span class="mn-pricing-tier__index" data-i18n="pricing.tier_ent_label">TIER 03</span>
+          <span class="mn-pricing-tier__badge" data-i18n="pricing.tier_pro_badge">RECOMMENDED</span>
+        </div>
+        <h2 class="mn-pricing-tier__name" data-i18n="pricing.tier_ent_name">MONOLITH</h2>
+        <div class="mn-pricing-tier__price">
+          <span class="mn-pricing-tier__amount" data-i18n="pricing.tier_ent_price">$99</span>
+          <span class="mn-pricing-tier__period" data-i18n="pricing.tier_ent_period">/ month</span>
+        </div>
+        <p class="mn-pricing-tier__desc" data-i18n="pricing.tier_ent_desc">Enterprise-grade with custom tone modes and dedicated architecture support.</p>
+        <div class="mn-pricing-features">
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_ent_f1">All FORM features</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_ent_f2">Custom tone modes</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_ent_f3">Figma library access</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_ent_f4">Dedicated support channel</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_ent_f5">Architecture consultation</div>
+          <div class="mn-pricing-features__item" data-i18n="pricing.tier_ent_f6">White-label license</div>
+        </div>
+        <button class="mn-pricing-tier__cta" data-i18n="pricing.tier_ent_cta">CONTACT SALES</button>
+      </div>
+
+    </div>
+
+    <!-- FAQ -->
+    <div class="mn-pricing-faq">
+      <span class="mn-label" data-i18n="pricing.faq_label">FREQUENTLY ASKED</span>
+      <div class="mn-pricing-faq__list">
+        <div class="mn-pricing-faq__item">
+          <h3 class="mn-pricing-faq__q" data-i18n="pricing.faq_q1">Can I switch plans at any time?</h3>
+          <p class="mn-pricing-faq__a" data-i18n="pricing.faq_a1">Yes. Upgrade or downgrade instantly. Prorated billing applies to mid-cycle changes.</p>
+        </div>
+        <div class="mn-pricing-faq__item">
+          <h3 class="mn-pricing-faq__q" data-i18n="pricing.faq_q2">Is VOID really free forever?</h3>
+          <p class="mn-pricing-faq__a" data-i18n="pricing.faq_a2">Absolutely. The core design tokens and base components are open source under MIT.</p>
+        </div>
+        <div class="mn-pricing-faq__item">
+          <h3 class="mn-pricing-faq__q" data-i18n="pricing.faq_q3">Do you offer annual billing?</h3>
+          <p class="mn-pricing-faq__a" data-i18n="pricing.faq_a3">Annual plans save 20%. Contact us for enterprise annual agreements.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

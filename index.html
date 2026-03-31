@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Design System</title>
+  <meta name="description" content="A high-contrast monochromatic design system treating the interface as a physical gallery space.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ════════════════════════════════════════════════════════════
+       ROOM 1 — THE ENTRANCE (VOID)
+       A massive black slab. The void itself is the design.
+       ════════════════════════════════════════════════════════════ */
+    .mn-entrance {
+      min-height: 100vh;
+      background: var(--surface-dark);
+      color: var(--on-surface-inv);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--sp-8) var(--sp-5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mn-entrance__brand {
+      font-size: clamp(64px, 12vw, 140px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.82;
+      margin: 0;
+    }
+
+    .mn-entrance__tagline {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.25);
+      margin-top: var(--sp-5);
+    }
+
+    .mn-entrance__version {
+      position: absolute;
+      top: var(--sp-5);
+      right: var(--sp-5);
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       ROOM 2 — THE STATEMENT (FORM)
+       White breathing room. Philosophy in elegant type.
+       ════════════════════════════════════════════════════════════ */
+    .mn-statement {
+      background: var(--surface-container-lowest);
+      padding: var(--sp-8) var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      max-width: 640px;
+    }
+
+    .mn-statement__eyebrow {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      margin-bottom: var(--sp-4);
+    }
+
+    .mn-statement__body {
+      font-size: var(--t-body);
+      font-family: var(--font-body);
+      line-height: 1.85;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--sp-6);
+    }
+
+    .mn-statement__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+    }
+
+    .mn-statement__primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-1);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px var(--sp-3);
+      transition: opacity var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-statement__primary:hover { opacity: 0.8; }
+
+    .mn-statement__secondary {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: 2px;
+      transition: color var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-statement__secondary:hover { color: var(--on-surface-variant); }
+
+    /* ════════════════════════════════════════════════════════════
+       ROOM 3 — THE EXHIBITION (BENTO)
+       Five principles in asymmetric void-and-form cells.
+       ════════════════════════════════════════════════════════════ */
+    .mn-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto;
+    }
+
+    .mn-bento__cell {
+      padding: var(--sp-5) var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Void cells */
+    .mn-bento__cell--void {
+      background: var(--surface-dark);
+      color: var(--on-surface-inv);
+    }
+
+    .mn-bento__cell--void .mn-bento__eyebrow {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .mn-bento__cell--void .mn-bento__body {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Form cells */
+    .mn-bento__cell--form {
+      background: var(--surface-container-lowest);
+      color: var(--on-surface);
+    }
+
+    .mn-bento__cell--form-alt {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Span modifiers */
+    .mn-bento__cell--wide { grid-column: span 2; }
+    .mn-bento__cell--tall { grid-row: span 2; }
+
+    /* Ghost number */
+    .mn-bento__ghost {
+      position: absolute;
+      top: -20px;
+      right: var(--sp-3);
+      font-family: var(--font-mono);
+      font-size: 160px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      pointer-events: none;
+      opacity: 0.04;
+    }
+
+    .mn-bento__cell--void .mn-bento__ghost {
+      color: #FFFFFF;
+      opacity: 0.06;
+    }
+
+    .mn-bento__eyebrow {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      margin-bottom: var(--sp-1);
+    }
+
+    .mn-bento__title {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: var(--sp-1);
+    }
+
+    .mn-bento__body {
+      font-size: var(--t-body);
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      max-width: 420px;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       ROOM 4 — THE PALETTE WALL
+       Horizontal strips showing the surface hierarchy.
+       ════════════════════════════════════════════════════════════ */
+    .mn-palette-wall {
+      display: flex;
+      height: 240px;
+    }
+
+    .mn-palette-wall__strip {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--sp-2);
+      transition: flex var(--dur-slow) var(--ease-default);
+      cursor: default;
+    }
+
+    .mn-palette-wall__strip:hover {
+      flex: 3;
+    }
+
+    .mn-palette-wall__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      opacity: 0;
+      transition: opacity var(--dur-normal) var(--ease-default);
+    }
+
+    .mn-palette-wall__strip:hover .mn-palette-wall__label {
+      opacity: 1;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       ROOM 5 — THE GALLERY
+       Asymmetric artwork grid: one large piece, four smaller.
+       ════════════════════════════════════════════════════════════ */
+    .mn-exhibition {
+      padding: var(--sp-6) var(--sp-5);
+      background: var(--surface-container-low);
+    }
+
+    .mn-exhibition__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--sp-4);
+    }
+
+    .mn-exhibition__grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr 2fr;
+      grid-template-rows: 280px 280px;
+      gap: 0;
+    }
+
+    .mn-exhibition__piece {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .mn-exhibition__piece--hero {
+      grid-row: 1 / -1;
+    }
+
+    .mn-exhibition__overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--sp-3);
+      background: rgba(10, 10, 10, 0.75);
+      opacity: 0;
+      transition: opacity var(--dur-normal) var(--ease-default);
+    }
+
+    .mn-exhibition__piece:hover .mn-exhibition__overlay {
+      opacity: 1;
+    }
+
+    .mn-exhibition__id {
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .mn-exhibition__name {
+      font-size: var(--t-body);
+      font-weight: 700;
+      color: var(--on-surface-inv);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       ROOM 6 — THE MANIFESTO (VOID)
+       Centered quote in a vast black field.
+       ════════════════════════════════════════════════════════════ */
+    .mn-manifesto {
+      background: var(--surface-dark);
+      color: var(--on-surface-inv);
+      padding: var(--sp-8) var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      text-align: center;
+    }
+
+    .mn-manifesto__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.15);
+      margin-bottom: var(--sp-5);
+    }
+
+    .mn-manifesto__quote {
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: 300;
+      line-height: 1.5;
+      max-width: 700px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .mn-manifesto__quote strong {
+      font-weight: 700;
+      color: var(--on-surface-inv);
+    }
+
+    .mn-manifesto__attr {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.1);
+      margin-top: var(--sp-6);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════ */
+    .mn-landing-footer {
+      padding: var(--sp-5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .mn-landing-footer__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-disabled);
+    }
+
+    .mn-landing-footer__next {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+
+    .mn-landing-footer__next-label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      margin-bottom: 4px;
+    }
+
+    .mn-landing-footer__next-page {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ════════════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .mn-entrance { padding: var(--sp-7) var(--sp-4); }
+      .mn-entrance__brand { font-size: clamp(48px, 10vw, 96px); }
+      .mn-bento { grid-template-columns: 1fr 1fr; }
+      .mn-bento__cell--wide { grid-column: span 2; }
+      .mn-bento__cell--tall { grid-row: auto; }
+      .mn-bento__cell { min-height: 280px; }
+      .mn-exhibition__grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 260px 260px 260px;
+      }
+      .mn-exhibition__piece--hero { grid-row: auto; }
+    }
+
+    @media (max-width: 600px) {
+      .mn-entrance { padding: var(--sp-6) var(--sp-3); min-height: 85vh; }
+      .mn-entrance__brand { font-size: clamp(36px, 14vw, 64px); }
+      .mn-statement { padding: var(--sp-6) var(--sp-3); }
+      .mn-statement__actions { flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
+      .mn-bento { grid-template-columns: 1fr; }
+      .mn-bento__cell--wide { grid-column: auto; }
+      .mn-bento__cell { min-height: 240px; padding: var(--sp-4) var(--sp-3); }
+      .mn-bento__ghost { font-size: 100px; }
+      .mn-palette-wall { height: 140px; }
+      .mn-exhibition { padding: var(--sp-4) var(--sp-3); }
+      .mn-exhibition__grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(5, 200px);
+      }
+      .mn-manifesto { padding: var(--sp-6) var(--sp-3); min-height: 50vh; }
+    }
+  </style>
+</head>
+<body data-page="index">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- ═══════ ROOM 1 — THE ENTRANCE (VOID) ═══════ -->
+    <section class="mn-entrance">
+      <span class="mn-entrance__version">SYS.01</span>
+      <h1 class="mn-entrance__brand" data-i18n="index.hero_title_1">
+        MONOLITH<br>NOIR
+      </h1>
+      <p class="mn-entrance__tagline" data-i18n="index.hero_eyebrow_1">
+        A design system for the brutalist gallery
+      </p>
+    </section>
+
+    <!-- ═══════ ROOM 2 — THE STATEMENT (FORM) ═══════ -->
+    <section class="mn-statement">
+      <span class="mn-statement__eyebrow" data-i18n="index.statement_eyebrow">PHILOSOPHY</span>
+      <p class="mn-statement__body" data-i18n="index.hero_desc">
+        Monolith Noir treats the interface as a physical gallery space.
+        Heavy black masses oppose airy whites. 1px borders are forbidden.
+        Depth is conveyed through surface-tone transitions alone.
+        Typography alternates between monumental display and quiet
+        editorial labels. Every element earns its place on the wall.
+      </p>
+      <div class="mn-statement__actions">
+        <a href="dashboard.html" class="mn-statement__primary">
+          <span data-i18n="common.explore_system">EXPLORE SYSTEM</span>
+          <svg class="mn-icon" aria-hidden="true"><use href="#mn-icon-arrow-right"></use></svg>
+        </a>
+        <a href="docs.html" class="mn-statement__secondary" data-i18n="common.read_docs">READ DOCS</a>
+      </div>
+    </section>
+
+    <!-- ═══════ ROOM 3 — THE EXHIBITION (BENTO) ═══════ -->
+    <div class="mn-bento">
+
+      <!-- Cell 1: Void, 1-col -->
+      <div class="mn-bento__cell mn-bento__cell--void">
+        <span class="mn-bento__ghost" aria-hidden="true">01</span>
+        <span class="mn-bento__eyebrow" data-i18n="index.principle_tag_1">TYPOGRAPHY</span>
+        <div class="mn-bento__title" data-i18n="index.principle_title_1">Staccato Rhythm</div>
+        <p class="mn-bento__body" data-i18n="index.principle_body_1">
+          36px bold headlines alternate with 10px wide-tracked labels.
+          The rhythm of a gallery wall -- dramatic pauses between
+          monumental statements.
+        </p>
+      </div>
+
+      <!-- Cell 2: Form, 2-col wide -->
+      <div class="mn-bento__cell mn-bento__cell--form mn-bento__cell--wide">
+        <span class="mn-bento__ghost" aria-hidden="true">02</span>
+        <span class="mn-bento__eyebrow" data-i18n="index.principle_tag_2">COLOR</span>
+        <div class="mn-bento__title" data-i18n="index.principle_title_2">The No-Line Rule</div>
+        <p class="mn-bento__body" data-i18n="index.principle_body_2">
+          Visual sectioning through surface tone transitions. 1px borders
+          are forbidden. Depth emerges from the interplay of near-whites
+          and deep blacks.
+        </p>
+      </div>
+
+      <!-- Cell 3: Form-alt, 2-col wide -->
+      <div class="mn-bento__cell mn-bento__cell--form-alt mn-bento__cell--wide">
+        <span class="mn-bento__ghost" aria-hidden="true">03</span>
+        <span class="mn-bento__eyebrow" data-i18n="index.principle_tag_3">DEPTH</span>
+        <div class="mn-bento__title" data-i18n="index.principle_title_3">Tonal Layering</div>
+        <p class="mn-bento__body" data-i18n="index.principle_body_3">
+          No shadows on cards. Stack darker containers onto lighter
+          surfaces. Frosted glass at 80% opacity for floating elements.
+        </p>
+      </div>
+
+      <!-- Cell 4: Void, 1-col -->
+      <div class="mn-bento__cell mn-bento__cell--void">
+        <span class="mn-bento__ghost" aria-hidden="true">04</span>
+        <span class="mn-bento__eyebrow" data-i18n="index.principle_tag_4">GRID</span>
+        <div class="mn-bento__title" data-i18n="index.principle_title_4">Bento Architecture</div>
+        <p class="mn-bento__body" data-i18n="index.principle_body_4">
+          Asymmetric spans where density itself becomes decoration.
+          Square and double-width blocks lock together.
+          Zero-radius geometry throughout.
+        </p>
+      </div>
+
+      <!-- Cell 5: Form, full width -->
+      <div class="mn-bento__cell mn-bento__cell--form" style="grid-column:1/-1;min-height:240px">
+        <span class="mn-bento__ghost" aria-hidden="true">05</span>
+        <span class="mn-bento__eyebrow" data-i18n="index.principle_tag_5">IDENTITY</span>
+        <div class="mn-bento__title" data-i18n="index.principle_title_5">Void-and-Form</div>
+        <p class="mn-bento__body" data-i18n="index.principle_body_5">
+          Impact through heavy black masses set against airy, expansive
+          whites. The interface as a physical gallery space -- curated,
+          not calibrated.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ═══════ ROOM 4 — THE PALETTE WALL ═══════ -->
+    <div class="mn-palette-wall" aria-label="Surface hierarchy">
+      <div class="mn-palette-wall__strip" style="background:#0A0A0A">
+        <span class="mn-palette-wall__label" style="color:rgba(255,255,255,0.5)">VOID</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#1B1B1B">
+        <span class="mn-palette-wall__label" style="color:rgba(255,255,255,0.5)">PRIMARY</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#4A4A4A">
+        <span class="mn-palette-wall__label" style="color:rgba(255,255,255,0.5)">VARIANT</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#8A8A8A">
+        <span class="mn-palette-wall__label" style="color:rgba(255,255,255,0.7)">SUBTLE</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#C0C0C0">
+        <span class="mn-palette-wall__label" style="color:#1B1B1B">DISABLED</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#E0E0E0">
+        <span class="mn-palette-wall__label" style="color:#1B1B1B">HIGHEST</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#EEEEEE">
+        <span class="mn-palette-wall__label" style="color:#1B1B1B">HIGH</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#F3F3F3">
+        <span class="mn-palette-wall__label" style="color:#1B1B1B">LOW</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#F9F9F9">
+        <span class="mn-palette-wall__label" style="color:#1B1B1B">SURFACE</span>
+      </div>
+      <div class="mn-palette-wall__strip" style="background:#FFFFFF">
+        <span class="mn-palette-wall__label" style="color:#1B1B1B">FORM</span>
+      </div>
+    </div>
+
+    <!-- ═══════ ROOM 5 — THE GALLERY ═══════ -->
+    <section class="mn-exhibition">
+      <div class="mn-exhibition__header">
+        <span class="mn-editorial-label" data-i18n="index.gallery_label">EXHIBITION</span>
+        <a href="gallery.html" class="mn-btn mn-btn--text mn-btn--sm" data-i18n="index.gallery_link">VIEW ALL 100+</a>
+      </div>
+      <div class="mn-exhibition__grid">
+        <a href="gallery-detail.html?id=1" class="mn-exhibition__piece mn-exhibition__piece--hero">
+          <div class="mn-art-1" style="width:100%;height:100%"></div>
+          <div class="mn-exhibition__overlay">
+            <span class="mn-exhibition__id">MN-001</span>
+            <span class="mn-exhibition__name" data-i18n="index.gallery_name_1">Diagonal Split</span>
+          </div>
+        </a>
+        <a href="gallery-detail.html?id=9" class="mn-exhibition__piece">
+          <div class="mn-art-9" style="width:100%;height:100%"></div>
+          <div class="mn-exhibition__overlay">
+            <span class="mn-exhibition__id">MN-009</span>
+            <span class="mn-exhibition__name" data-i18n="index.gallery_name_3">Checkerboard</span>
+          </div>
+        </a>
+        <a href="gallery-detail.html?id=31" class="mn-exhibition__piece">
+          <div class="mn-art-31" style="width:100%;height:100%"></div>
+          <div class="mn-exhibition__overlay">
+            <span class="mn-exhibition__id">MN-031</span>
+            <span class="mn-exhibition__name">Hexagonal Split</span>
+          </div>
+        </a>
+        <a href="gallery-detail.html?id=36" class="mn-exhibition__piece">
+          <div class="mn-art-36" style="width:100%;height:100%"></div>
+          <div class="mn-exhibition__overlay">
+            <span class="mn-exhibition__id">MN-036</span>
+            <span class="mn-exhibition__name" data-i18n="index.gallery_name_4">Concentric Rings</span>
+          </div>
+        </a>
+        <a href="gallery-detail.html?id=45" class="mn-exhibition__piece">
+          <div class="mn-art-45" style="width:100%;height:100%"></div>
+          <div class="mn-exhibition__overlay">
+            <span class="mn-exhibition__id">MN-045</span>
+            <span class="mn-exhibition__name">Quadrant Conic</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══════ ROOM 6 — THE MANIFESTO (VOID) ═══════ -->
+    <section class="mn-manifesto">
+      <span class="mn-manifesto__label" data-i18n="index.manifesto_label">MANIFESTO</span>
+      <div class="mn-manifesto__quote" data-i18n="index.manifesto_quote">
+        In the absence of color, <strong>form speaks</strong>.
+        In the discipline of restraint, every pixel carries weight.
+        The void is not empty; it is the <strong>foundation</strong>
+        upon which all meaning is built.
+      </div>
+      <span class="mn-manifesto__attr" data-i18n="index.manifesto_attr">THE BRUTALIST GALLERY</span>
+    </section>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <div class="mn-landing-footer">
+      <span class="mn-landing-footer__label" data-i18n="nav.footer">THE BRUTALIST GALLERY</span>
+      <a href="dashboard.html" class="mn-landing-footer__next">
+        <span class="mn-landing-footer__next-label" data-i18n="index.manifesto_next_label">NEXT</span>
+        <span class="mn-landing-footer__next-page">
+          DASHBOARD
+          <svg class="mn-icon" style="width:20px;height:20px" aria-hidden="true"><use href="#mn-icon-arrow-right"></use></svg>
+        </span>
+      </a>
+    </div>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

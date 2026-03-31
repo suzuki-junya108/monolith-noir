@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Design Docs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .mn-docs-body { padding: 0 var(--sp-5) var(--sp-7); }
+    .mn-docs-section {
+      padding: var(--sp-5) 0;
+    }
+    /* No-Line Rule: alternate surface tones instead of borders */
+    .mn-docs-section:nth-child(even) { background: var(--surface-container-lowest); padding: var(--sp-5); margin: 0 calc(-1 * var(--sp-5)); }
+    .mn-docs-section:nth-child(odd)  { background: var(--surface); padding: var(--sp-5); margin: 0 calc(-1 * var(--sp-5)); }
+    .mn-docs-h2 {
+      font-size: var(--t-metric);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--sp-4);
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-3);
+    }
+    .mn-docs-h2 .mn-label { margin-bottom: 0; }
+    .mn-component-row {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      flex-wrap: wrap;
+      padding: var(--sp-3) 0;
+      /* No-Line Rule: surface shift for separation */
+      background: var(--surface-container-lowest);
+      padding: var(--sp-2) var(--sp-3);
+      margin-bottom: var(--sp-1);
+    }
+    .mn-component-label {
+      min-width: 120px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--on-surface-subtle);
+    }
+    .mn-surface-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--sp-2);
+    }
+    .mn-surface-block {
+      height: 60px;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--sp-1);
+    }
+    .mn-surface-block span {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--on-surface-subtle);
+    }
+    .mn-text-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--sp-2);
+    }
+    .mn-text-block {
+      height: 48px;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--sp-1);
+    }
+    .mn-text-block span {
+      font-family: var(--font-mono);
+      font-size: 9px;
+    }
+    .mn-type-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-4);
+      padding: var(--sp-3) 0;
+    }
+    .mn-type-row__meta {
+      min-width: 100px;
+      flex-shrink: 0;
+    }
+    .mn-type-row__size {
+      font-family: var(--font-mono);
+      font-size: var(--t-body);
+      color: var(--on-surface-variant);
+    }
+    .mn-spacing-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: var(--sp-2);
+    }
+    .mn-spacing-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-1);
+    }
+    .mn-spacing-box {
+      background: var(--primary);
+      width: 100%;
+    }
+    .mn-spacing-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--on-surface-subtle);
+      text-align: center;
+    }
+    .mn-spacing-value {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .mn-motion-demo {
+      display: flex;
+      gap: var(--sp-3);
+      flex-wrap: wrap;
+    }
+    .mn-motion-box {
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition-property: transform, background;
+      transition-duration: var(--dur-fast);
+    }
+    .mn-motion-box span {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      text-align: center;
+    }
+    .mn-motion-box--gallery  { transition-timing-function: var(--ease-default); }
+    .mn-motion-box--monolith { transition-timing-function: var(--ease-default); }
+    .mn-motion-box--void     { transition-timing-function: var(--ease-default); }
+    .mn-motion-box:hover {
+      background: #4A4A4A;
+      transform: translateX(16px);
+    }
+    .mn-duration-grid {
+      display: flex;
+      gap: var(--sp-3);
+      flex-wrap: wrap;
+      margin-top: var(--sp-4);
+    }
+    .mn-duration-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mn-duration-bar {
+      height: 4px;
+      background: var(--primary);
+    }
+    .mn-duration-name {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--on-surface-variant);
+    }
+    .mn-duration-value {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--on-surface-subtle);
+    }
+
+    @media (max-width: 768px) {
+      .mn-docs-body { padding: 0 var(--sp-3) var(--sp-5); }
+      .mn-surface-grid { grid-template-columns: repeat(3, 1fr); }
+      .mn-text-grid { grid-template-columns: repeat(3, 1fr); }
+      .mn-spacing-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .mn-docs-body { padding: 0 var(--sp-2) var(--sp-4); }
+      .mn-surface-grid { grid-template-columns: repeat(2, 1fr); }
+      .mn-text-grid { grid-template-columns: repeat(2, 1fr); }
+      .mn-spacing-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body data-page="docs">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- PAGE HEADER -->
+    <div class="mn-page-header">
+      <div>
+        <h1 class="mn-page-title" data-i18n="docs_page.title">DESIGN<br>DOCS</h1>
+        <p class="mn-page-sub" data-i18n="docs_page.subtitle">Monolith Noir v1.0 — System reference</p>
+      </div>
+      <a href="settings.html" class="mn-btn mn-btn--outline" data-i18n="docs.settings_btn">SETTINGS <svg class="mn-icon mn-icon--stroke" aria-hidden="true"><use href="#mn-icon-arrow-right"></use></svg></a>
+    </div>
+
+    <div class="mn-docs-body">
+
+      <!-- 1. COLOR SYSTEM -->
+      <div class="mn-docs-section">
+        <h2 class="mn-docs-h2">
+          <span data-i18n="docs.colors_heading">COLORS</span>
+          <span class="mn-label" data-i18n="docs.colors_number">01</span>
+        </h2>
+
+        <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-bottom:var(--sp-4);max-width:600px" data-i18n="docs.colors_desc">
+          Strictly monochromatic. No hue, no saturation. Hierarchy achieved through <strong>surface tone transitions</strong> and text weight, never through color diversity.
+        </p>
+
+        <!-- Surface Scale -->
+        <div class="mn-label" style="margin-bottom:var(--sp-2)" data-i18n="docs.surface_scale_label">SURFACE SCALE</div>
+        <div class="mn-surface-grid" style="margin-bottom:var(--sp-4)">
+          <div>
+            <div class="mn-surface-block" style="background:#FFFFFF;outline:1px solid var(--surface-container-highest)">
+              <span>#FFFFFF</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.surface_0_name">SURFACE-0</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.surface_0_desc">High-focus content</div>
+          </div>
+          <div>
+            <div class="mn-surface-block" style="background:#F9F9F9">
+              <span>#F9F9F9</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.surface_1_name">SURFACE-1</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.surface_1_desc">Gallery floor</div>
+          </div>
+          <div>
+            <div class="mn-surface-block" style="background:#F3F3F3">
+              <span>#F3F3F3</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.surface_2_name">SURFACE-2</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.surface_2_desc">Panels, sidebars</div>
+          </div>
+          <div>
+            <div class="mn-surface-block" style="background:#EEEEEE">
+              <span>#EEEEEE</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.surface_3_name">SURFACE-3</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.surface_3_desc">Info blocks</div>
+          </div>
+          <div>
+            <div class="mn-surface-block" style="background:#E0E0E0">
+              <span>#E0E0E0</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.surface_4_name">SURFACE-4</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.surface_4_desc">Dividers, transitions</div>
+          </div>
+          <div>
+            <div class="mn-surface-block" style="background:#0A0A0A">
+              <span style="color:#fff">#0A0A0A</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.surface_dark_name">SURFACE-DARK</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.surface_dark_desc">Inverted sections</div>
+          </div>
+        </div>
+
+        <!-- Text Scale -->
+        <div class="mn-label" style="margin-bottom:var(--sp-2)" data-i18n="docs.text_scale_label">TEXT SCALE</div>
+        <div class="mn-text-grid">
+          <div>
+            <div class="mn-text-block" style="background:var(--surface-container-lowest)">
+              <span style="color:#1B1B1B;font-weight:700">#1B1B1B</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.text_1_name">TEXT-1</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.text_1_desc">Primary</div>
+          </div>
+          <div>
+            <div class="mn-text-block" style="background:var(--surface-container-lowest)">
+              <span style="color:#4A4A4A;font-weight:700">#4A4A4A</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.text_2_name">TEXT-2</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.text_2_desc">Secondary</div>
+          </div>
+          <div>
+            <div class="mn-text-block" style="background:var(--surface-container-lowest)">
+              <span style="color:#8A8A8A;font-weight:700">#8A8A8A</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.text_3_name">TEXT-3</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.text_3_desc">Tertiary / metadata</div>
+          </div>
+          <div>
+            <div class="mn-text-block" style="background:var(--surface-container-lowest)">
+              <span style="color:#C0C0C0;font-weight:700">#C0C0C0</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.text_4_name">TEXT-4</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.text_4_desc">Disabled</div>
+          </div>
+          <div>
+            <div class="mn-text-block" style="background:#0A0A0A">
+              <span style="color:#FFFFFF;font-weight:700">#FFFFFF</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;margin-top:4px;letter-spacing:0.1em" data-i18n="docs.text_inv_name">TEXT-INV</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.text_inv_desc">On dark surfaces</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TYPOGRAPHY -->
+      <div class="mn-docs-section">
+        <h2 class="mn-docs-h2">
+          <span data-i18n="docs.typography_heading">TYPOGRAPHY</span>
+          <span class="mn-label" data-i18n="docs.typography_number">02</span>
+        </h2>
+
+        <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-bottom:var(--sp-4);max-width:600px" data-i18n="docs.typography_desc">
+          Inter exclusively. Staccato rhythm — extreme size contrast between elements. Weight and tracking create hierarchy, not font diversity.
+        </p>
+
+        <div class="mn-type-demo">
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">56px</div>
+              <div class="mn-label" data-i18n="docs.type_hero_label">HERO</div>
+            </div>
+            <div style="font-size:56px;font-weight:700;letter-spacing:-0.02em;line-height:1" data-i18n="docs.type_hero_sample">MN</div>
+          </div>
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">36px</div>
+              <div class="mn-label" data-i18n="docs.type_3xl_label">3XL</div>
+            </div>
+            <div style="font-size:36px;font-weight:700;letter-spacing:-0.02em" data-i18n="docs.type_3xl_sample">Display Headline</div>
+          </div>
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">30px</div>
+              <div class="mn-label" data-i18n="docs.type_2xl_label">2XL</div>
+            </div>
+            <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em" data-i18n="docs.type_2xl_sample">Metric Title</div>
+          </div>
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">24px</div>
+              <div class="mn-label" data-i18n="docs.type_xl_label">XL</div>
+            </div>
+            <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em" data-i18n="docs.type_xl_sample">Section Title</div>
+          </div>
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">20px</div>
+              <div class="mn-label" data-i18n="docs.type_lg_label">LG</div>
+            </div>
+            <div style="font-size:20px;font-weight:600" data-i18n="docs.type_lg_sample">Subtitle text</div>
+          </div>
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">16px</div>
+              <div class="mn-label" data-i18n="docs.type_base_label">BASE</div>
+            </div>
+            <div style="font-size:16px;line-height:1.6;max-width:480px" data-i18n="docs.type_base_sample">Body copy at 16px with relaxed line-height for readability in dense content layouts.</div>
+          </div>
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">14px</div>
+              <div class="mn-label" data-i18n="docs.type_sm_label">SM</div>
+            </div>
+            <div style="font-size:14px;color:var(--on-surface-variant)" data-i18n="docs.type_sm_sample">Supporting and caption text at 14px</div>
+          </div>
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">10px</div>
+              <div class="mn-label" data-i18n="docs.type_xs_label">XS</div>
+            </div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase" data-i18n="docs.type_xs_sample">EDITORIAL LABEL · UPPERCASE · TRACKED</div>
+          </div>
+          <div class="mn-type-row">
+            <div class="mn-type-row__meta">
+              <div class="mn-type-row__size">8px</div>
+              <div class="mn-label" data-i18n="docs.type_micro_label">MICRO</div>
+            </div>
+            <div style="font-size:8px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--on-surface-subtle)" data-i18n="docs.type_micro_sample">GRAPH AXES · TIMESTAMPS · MICRO DATA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. SPACING -->
+      <div class="mn-docs-section">
+        <h2 class="mn-docs-h2">
+          <span data-i18n="docs.spacing_heading">SPACING</span>
+          <span class="mn-label" data-i18n="docs.spacing_number">03</span>
+        </h2>
+
+        <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-bottom:var(--sp-4);max-width:600px" data-i18n="docs.spacing_desc">
+          8px base grid. All spatial values are multiples of 8. Architectural precision in every dimension.
+        </p>
+
+        <div class="mn-spacing-grid">
+          <div class="mn-spacing-item">
+            <div class="mn-spacing-box" style="height:8px"></div>
+            <div class="mn-spacing-label">sp-1</div>
+            <div class="mn-spacing-value">8px</div>
+          </div>
+          <div class="mn-spacing-item">
+            <div class="mn-spacing-box" style="height:16px"></div>
+            <div class="mn-spacing-label">sp-2</div>
+            <div class="mn-spacing-value">16px</div>
+          </div>
+          <div class="mn-spacing-item">
+            <div class="mn-spacing-box" style="height:24px"></div>
+            <div class="mn-spacing-label">sp-3</div>
+            <div class="mn-spacing-value">24px</div>
+          </div>
+          <div class="mn-spacing-item">
+            <div class="mn-spacing-box" style="height:32px"></div>
+            <div class="mn-spacing-label">sp-4</div>
+            <div class="mn-spacing-value">32px</div>
+          </div>
+          <div class="mn-spacing-item">
+            <div class="mn-spacing-box" style="height:48px"></div>
+            <div class="mn-spacing-label">sp-5</div>
+            <div class="mn-spacing-value">48px</div>
+          </div>
+          <div class="mn-spacing-item">
+            <div class="mn-spacing-box" style="height:64px"></div>
+            <div class="mn-spacing-label">sp-6</div>
+            <div class="mn-spacing-value">64px</div>
+          </div>
+          <div class="mn-spacing-item">
+            <div class="mn-spacing-box" style="height:96px"></div>
+            <div class="mn-spacing-label">sp-7</div>
+            <div class="mn-spacing-value">96px</div>
+          </div>
+          <div class="mn-spacing-item">
+            <div class="mn-spacing-box" style="height:128px"></div>
+            <div class="mn-spacing-label">sp-8</div>
+            <div class="mn-spacing-value">128px</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. MOTION -->
+      <div class="mn-docs-section">
+        <h2 class="mn-docs-h2">
+          <span data-i18n="docs.motion_heading">MOTION</span>
+          <span class="mn-label" data-i18n="docs.motion_number">04</span>
+        </h2>
+
+        <p style="font-size:var(--t-body);color:var(--on-surface-variant);margin-bottom:var(--sp-4)" data-i18n="docs.motion_desc">
+          Three named easing curves. Deliberate, architectural movement. Hover each box to experience the difference.
+        </p>
+
+        <div class="mn-motion-demo">
+          <div>
+            <div class="mn-motion-box mn-motion-box--gallery">
+              <span data-i18n="docs.motion_gallery_box">GALLERY</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;letter-spacing:0.1em;margin-top:var(--sp-1)" data-i18n="docs.motion_gallery_name">GALLERY</div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--on-surface-subtle)">cubic-bezier(0.22,1,0.36,1)</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.motion_gallery_desc">Smooth settle</div>
+          </div>
+          <div>
+            <div class="mn-motion-box mn-motion-box--monolith">
+              <span data-i18n="docs.motion_monolith_box">MONOLITH</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;letter-spacing:0.1em;margin-top:var(--sp-1)" data-i18n="docs.motion_monolith_name">MONOLITH</div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--on-surface-subtle)">cubic-bezier(0.76,0,0.24,1)</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.motion_monolith_desc">Heavy, deliberate</div>
+          </div>
+          <div>
+            <div class="mn-motion-box mn-motion-box--void">
+              <span data-i18n="docs.motion_void_box">VOID</span>
+            </div>
+            <div style="font-size:9px;font-weight:700;letter-spacing:0.1em;margin-top:var(--sp-1)" data-i18n="docs.motion_void_name">VOID</div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--on-surface-subtle)">cubic-bezier(0.4,0,0.2,1)</div>
+            <div style="font-size:9px;color:var(--on-surface-subtle)" data-i18n="docs.motion_void_desc">Standard material</div>
+          </div>
+        </div>
+
+        <div class="mn-duration-grid">
+          <div class="mn-duration-item">
+            <div class="mn-duration-bar" style="width:20px"></div>
+            <div class="mn-duration-name" data-i18n="docs.dur_instant">INSTANT</div>
+            <div class="mn-duration-value">80ms</div>
+          </div>
+          <div class="mn-duration-item">
+            <div class="mn-duration-bar" style="width:50px"></div>
+            <div class="mn-duration-name" data-i18n="docs.dur_quick">QUICK</div>
+            <div class="mn-duration-value">200ms</div>
+          </div>
+          <div class="mn-duration-item">
+            <div class="mn-duration-bar" style="width:100px"></div>
+            <div class="mn-duration-name" data-i18n="docs.dur_moderate">MODERATE</div>
+            <div class="mn-duration-value">400ms</div>
+          </div>
+          <div class="mn-duration-item">
+            <div class="mn-duration-bar" style="width:175px"></div>
+            <div class="mn-duration-name" data-i18n="docs.dur_slow">SLOW</div>
+            <div class="mn-duration-value">700ms</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. COMPONENTS -->
+      <div class="mn-docs-section">
+        <h2 class="mn-docs-h2">
+          <span data-i18n="docs.components_heading">COMPONENTS</span>
+          <span class="mn-label" data-i18n="docs.components_number">05</span>
+        </h2>
+
+        <!-- Buttons -->
+        <div class="mn-label" style="margin-bottom:var(--sp-2)" data-i18n="docs.buttons_label">BUTTONS</div>
+        <div class="mn-component-row">
+          <span class="mn-component-label" data-i18n="docs.btn_primary_label">PRIMARY</span>
+          <button class="mn-btn mn-btn--primary" data-i18n="docs.btn_primary_text">PRIMARY ACTION</button>
+        </div>
+        <div class="mn-component-row">
+          <span class="mn-component-label" data-i18n="docs.btn_outline_label">OUTLINE</span>
+          <button class="mn-btn mn-btn--outline" data-i18n="docs.btn_outline_text">SECONDARY ACTION</button>
+        </div>
+        <div class="mn-component-row">
+          <span class="mn-component-label" data-i18n="docs.btn_text_label">TEXT</span>
+          <button class="mn-btn mn-btn--text" data-i18n="docs.btn_text_text">TEXT LINK ACTION</button>
+        </div>
+        <div class="mn-component-row">
+          <span class="mn-component-label" data-i18n="docs.btn_small_label">SMALL</span>
+          <button class="mn-btn mn-btn--sm mn-btn--primary" data-i18n="docs.btn_sm_primary_text">SM PRIMARY</button>
+          <button class="mn-btn mn-btn--sm mn-btn--outline" data-i18n="docs.btn_sm_outline_text">SM OUTLINE</button>
+        </div>
+
+        <!-- Tags -->
+        <div class="mn-label" style="margin:var(--sp-4) 0 var(--sp-2)" data-i18n="docs.tags_label">TAGS</div>
+        <div class="mn-component-row">
+          <span class="mn-component-label" data-i18n="docs.tags_accent_label">ACCENT</span>
+          <span class="mn-tag" data-i18n="docs.tag_accent_1">ACCENT 1</span>
+          <span class="mn-tag " data-i18n="docs.tag_accent_2">ACCENT 2</span>
+          <span class="mn-tag " data-i18n="docs.tag_accent_3">ACCENT 3</span>
+          <span class="mn-tag " data-i18n="docs.tag_accent_4">ACCENT 4</span>
+          <span class="mn-tag " data-i18n="docs.tag_accent_5">ACCENT 5</span>
+          <span class="mn-tag " data-i18n="docs.tag_accent_6">ACCENT 6</span>
+        </div>
+        <div class="mn-component-row">
+          <span class="mn-component-label" data-i18n="docs.tags_outline_label">OUTLINE</span>
+          <span class="mn-tag mn-tag--outline" data-i18n="docs.tag_outline">OUTLINE TAG</span>
+          <span class="mn-tag mn-tag--outline" data-i18n="docs.tag_another">ANOTHER TAG</span>
+        </div>
+
+        <!-- Form Inputs -->
+        <div class="mn-label" style="margin:var(--sp-4) 0 var(--sp-2)" data-i18n="docs.forms_label">FORM INPUTS</div>
+        <div class="mn-component-row" style="flex-direction:column;align-items:stretch;gap:var(--sp-2)">
+          <div class="mn-form-group" style="max-width:400px">
+            <label class="mn-form-label" data-i18n="docs.form_text_label">TEXT INPUT</label>
+            <input type="text" class="mn-form-input" placeholder="Placeholder text" data-i18n-placeholder="docs.form_text_placeholder">
+          </div>
+          <div class="mn-form-group" style="max-width:400px">
+            <label class="mn-form-label" data-i18n="docs.form_mono_label">MONO INPUT</label>
+            <input type="text" class="mn-form-input mn-form-input--mono" placeholder="monospace-value" data-i18n-placeholder="docs.form_mono_placeholder">
+          </div>
+          <div class="mn-form-group" style="max-width:400px">
+            <label class="mn-form-label" data-i18n="docs.form_textarea_label">TEXTAREA</label>
+            <textarea class="mn-form-textarea" rows="3" placeholder="Multi-line content" data-i18n-placeholder="docs.form_textarea_placeholder"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /docs-body -->
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

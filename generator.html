@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Pattern Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .mn-generator-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* Controls panel */
+    .mn-generator-controls {
+      background: var(--surface-container-low);
+      padding: var(--sp-4) var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    .mn-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-1);
+    }
+
+    .mn-control-group + .mn-control-group {
+      padding-top: var(--sp-3);
+      background: linear-gradient(to bottom, var(--surface-container-high) 0, var(--surface-container-high) 1px, transparent 1px);
+    }
+
+    .mn-control-label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-control-value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--on-surface-variant);
+      margin-left: auto;
+    }
+
+    .mn-control-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mn-select {
+      width: 100%;
+      padding: 10px var(--sp-2);
+      font-family: var(--font-body);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--surface-container-lowest);
+      color: var(--on-surface);
+      border: none;
+      border-radius: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234A4A4A' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+
+    .mn-slider {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: var(--surface-container-highest);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .mn-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--primary);
+      cursor: pointer;
+    }
+
+    .mn-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: var(--primary);
+      cursor: pointer;
+      border: none;
+      border-radius: 0;
+    }
+
+    .mn-generator-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    /* Preview area */
+    .mn-generator-preview {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mn-generator-preview__header {
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--surface-container-lowest);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mn-generator-preview__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-generator-preview__canvas {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-4);
+    }
+
+    .mn-pattern-box {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1;
+      background: var(--primary);
+      transition: background var(--dur-normal) var(--ease-default);
+    }
+
+    .mn-generator-preview__code {
+      padding: var(--sp-3);
+      background: var(--surface-dark);
+    }
+
+    .mn-generator-preview__code-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: var(--sp-1);
+    }
+
+    .mn-generator-preview__code pre {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--on-surface-inv);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Preset swatches */
+    .mn-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .mn-preset-swatch {
+      aspect-ratio: 1;
+      cursor: pointer;
+      transition: opacity var(--dur-fast);
+    }
+
+    .mn-preset-swatch:hover {
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      .mn-generator-layout { grid-template-columns: 1fr; }
+      .mn-generator-controls { order: 2; }
+      .mn-generator-preview { order: 1; min-height: 400px; }
+    }
+  </style>
+</head>
+<body data-page="generator">
+  <div id="mn-nav"></div>
+  <main class="mn-main">
+
+    <div class="mn-page-header">
+      <div>
+        <h1 class="mn-page-title" data-i18n="generator.title">PATTERN GENERATOR</h1>
+        <p class="mn-page-sub" data-i18n="generator.subtitle">Create monochromatic CSS gradient patterns</p>
+      </div>
+    </div>
+
+    <div class="mn-generator-layout">
+
+      <div class="mn-generator-controls">
+
+        <div class="mn-control-group">
+          <div class="mn-control-label" data-i18n="generator.pattern_type">PATTERN TYPE</div>
+          <select class="mn-select" id="mn-pattern-type">
+            <option value="stripes" data-i18n="generator.opt_stripes">DIAGONAL STRIPES</option>
+            <option value="grid" data-i18n="generator.opt_grid">GRID</option>
+            <option value="dots" data-i18n="generator.opt_dots">DOTS</option>
+            <option value="checkerboard" data-i18n="generator.opt_checker">CHECKERBOARD</option>
+            <option value="waves" data-i18n="generator.opt_waves">WAVES</option>
+            <option value="concentric" data-i18n="generator.opt_concentric">CONCENTRIC</option>
+            <option value="conic" data-i18n="generator.opt_conic">CONIC</option>
+          </select>
+        </div>
+
+        <div class="mn-control-group">
+          <div class="mn-control-label-row">
+            <span class="mn-control-label" data-i18n="generator.size">SIZE</span>
+            <span class="mn-control-value" id="mn-size-val">40px</span>
+          </div>
+          <input type="range" class="mn-slider" id="mn-size" min="8" max="120" value="40">
+        </div>
+
+        <div class="mn-control-group">
+          <div class="mn-control-label-row">
+            <span class="mn-control-label" data-i18n="generator.density">DENSITY</span>
+            <span class="mn-control-value" id="mn-density-val">50%</span>
+          </div>
+          <input type="range" class="mn-slider" id="mn-density" min="10" max="90" value="50">
+        </div>
+
+        <div class="mn-control-group">
+          <div class="mn-control-label-row">
+            <span class="mn-control-label" data-i18n="generator.angle">ANGLE</span>
+            <span class="mn-control-value" id="mn-angle-val">45deg</span>
+          </div>
+          <input type="range" class="mn-slider" id="mn-angle" min="0" max="360" value="45">
+        </div>
+
+        <div class="mn-control-group">
+          <div class="mn-control-label-row">
+            <span class="mn-control-label" data-i18n="generator.foreground">FOREGROUND</span>
+            <span class="mn-control-value" id="mn-fg-val">#1B1B1B</span>
+          </div>
+          <input type="range" class="mn-slider" id="mn-fg" min="0" max="255" value="27">
+        </div>
+
+        <div class="mn-control-group">
+          <div class="mn-control-label-row">
+            <span class="mn-control-label" data-i18n="generator.background">BACKGROUND</span>
+            <span class="mn-control-value" id="mn-bg-val">#F9F9F9</span>
+          </div>
+          <input type="range" class="mn-slider" id="mn-bg" min="0" max="255" value="249">
+        </div>
+
+        <div class="mn-control-group">
+          <div class="mn-control-label" data-i18n="generator.presets">PRESETS</div>
+          <div class="mn-preset-grid">
+            <div class="mn-preset-swatch" data-preset="stripes-fine" style="background:repeating-linear-gradient(45deg,#1B1B1B 0 2px,#F9F9F9 2px 6px)"></div>
+            <div class="mn-preset-swatch" data-preset="grid-heavy" style="background:repeating-linear-gradient(0deg,#1B1B1B 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,#1B1B1B 0 2px,transparent 2px 16px);background-color:#F9F9F9"></div>
+            <div class="mn-preset-swatch" data-preset="dots-small" style="background:radial-gradient(circle,#1B1B1B 3px,transparent 3px) 0 0/16px 16px;background-color:#F9F9F9"></div>
+            <div class="mn-preset-swatch" data-preset="checker" style="background:repeating-conic-gradient(#1B1B1B 0% 25%,#F9F9F9 25% 50%) 0 0/20px 20px"></div>
+            <div class="mn-preset-swatch" data-preset="conic-bw" style="background:conic-gradient(from 0deg,#1B1B1B,#F9F9F9,#1B1B1B)"></div>
+            <div class="mn-preset-swatch" data-preset="concentric" style="background:repeating-radial-gradient(circle,#1B1B1B 0 4px,#F9F9F9 4px 8px)"></div>
+            <div class="mn-preset-swatch" data-preset="stripes-wide" style="background:repeating-linear-gradient(135deg,#1B1B1B 0 8px,#8A8A8A 8px 10px,#F9F9F9 10px 18px)"></div>
+            <div class="mn-preset-swatch" data-preset="gradient" style="background:linear-gradient(180deg,#1B1B1B,#F9F9F9)"></div>
+          </div>
+        </div>
+
+        <div class="mn-generator-actions">
+          <button class="mn-btn mn-btn--primary" id="mn-generate" data-i18n="generator.generate">GENERATE</button>
+          <button class="mn-btn mn-btn--outline" id="mn-randomize" data-i18n="generator.randomize">RANDOMIZE</button>
+          <button class="mn-btn mn-btn--text" id="mn-export" data-i18n="generator.export">EXPORT CSS</button>
+        </div>
+
+      </div>
+
+      <div class="mn-generator-preview">
+        <div class="mn-generator-preview__header">
+          <span class="mn-generator-preview__label" data-i18n="generator.preview">PREVIEW</span>
+          <span class="mn-generator-preview__label" id="mn-pattern-size">500 x 500</span>
+        </div>
+
+        <div class="mn-generator-preview__canvas">
+          <div class="mn-pattern-box" id="mn-pattern-box"></div>
+        </div>
+
+        <div class="mn-generator-preview__code">
+          <div class="mn-generator-preview__code-label" data-i18n="generator.css_output">CSS OUTPUT</div>
+          <pre id="mn-css-output">background: repeating-linear-gradient(
+  45deg,
+  #1B1B1B 0 4px,
+  #F9F9F9 4px 8px
+);</pre>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var patternBox = document.getElementById('mn-pattern-box');
+    var cssOutput = document.getElementById('mn-css-output');
+    var typeSelect = document.getElementById('mn-pattern-type');
+    var sizeSlider = document.getElementById('mn-size');
+    var densitySlider = document.getElementById('mn-density');
+    var angleSlider = document.getElementById('mn-angle');
+    var fgSlider = document.getElementById('mn-fg');
+    var bgSlider = document.getElementById('mn-bg');
+
+    function toHex(v) {
+      var h = Math.round(v).toString(16);
+      return h.length === 1 ? '0' + h : h;
+    }
+
+    function getColors() {
+      var fv = parseInt(fgSlider.value);
+      var bv = parseInt(bgSlider.value);
+      return {
+        fg: '#' + toHex(fv) + toHex(fv) + toHex(fv),
+        bg: '#' + toHex(bv) + toHex(bv) + toHex(bv)
+      };
+    }
+
+    function generatePattern() {
+      var type = typeSelect.value;
+      var size = parseInt(sizeSlider.value);
+      var density = parseInt(densitySlider.value) / 100;
+      var angle = parseInt(angleSlider.value);
+      var c = getColors();
+      var fg = c.fg;
+      var bg = c.bg;
+
+      var stripe = Math.max(1, Math.round(size * density));
+      var gap = size - stripe;
+      var dotR = Math.max(1, Math.round((size / 2) * density));
+      var css = '';
+
+      switch (type) {
+        case 'stripes':
+          css = 'background: repeating-linear-gradient(\n  ' + angle + 'deg,\n  ' + fg + ' 0 ' + stripe + 'px,\n  ' + bg + ' ' + stripe + 'px ' + size + 'px\n);';
+          break;
+        case 'grid':
+          css = 'background:\n  repeating-linear-gradient(0deg, ' + fg + ' 0 ' + stripe + 'px, transparent ' + stripe + 'px ' + size + 'px),\n  repeating-linear-gradient(90deg, ' + fg + ' 0 ' + stripe + 'px, transparent ' + stripe + 'px ' + size + 'px);\nbackground-color: ' + bg + ';';
+          break;
+        case 'dots':
+          css = 'background: radial-gradient(circle, ' + fg + ' ' + dotR + 'px, transparent ' + dotR + 'px) 0 0 / ' + size + 'px ' + size + 'px;\nbackground-color: ' + bg + ';';
+          break;
+        case 'checkerboard':
+          var half = Math.round(size / 2);
+          css = 'background: repeating-conic-gradient(' + fg + ' 0% 25%, ' + bg + ' 25% 50%) 0 0 / ' + size + 'px ' + size + 'px;';
+          break;
+        case 'waves':
+          css = 'background:\n  radial-gradient(circle at 0% 50%, transparent ' + (size - stripe) + 'px, ' + fg + ' ' + (size - stripe) + 'px ' + size + 'px, transparent ' + size + 'px),\n  radial-gradient(circle at 100% 50%, transparent ' + (size - stripe) + 'px, ' + fg + ' ' + (size - stripe) + 'px ' + size + 'px, transparent ' + size + 'px);\nbackground-size: ' + size + 'px ' + size + 'px;\nbackground-color: ' + bg + ';';
+          break;
+        case 'concentric':
+          css = 'background: repeating-radial-gradient(\n  circle,\n  ' + fg + ' 0 ' + stripe + 'px,\n  ' + bg + ' ' + stripe + 'px ' + size + 'px\n);';
+          break;
+        case 'conic':
+          css = 'background: conic-gradient(\n  from ' + angle + 'deg,\n  ' + fg + ',\n  ' + bg + ',\n  ' + fg + '\n);';
+          break;
+      }
+
+      patternBox.setAttribute('style', css.replace(/\n/g, ' '));
+      cssOutput.textContent = css;
+
+      // Update value displays
+      document.getElementById('mn-size-val').textContent = size + 'px';
+      document.getElementById('mn-density-val').textContent = Math.round(density * 100) + '%';
+      document.getElementById('mn-angle-val').textContent = angle + 'deg';
+      document.getElementById('mn-fg-val').textContent = c.fg;
+      document.getElementById('mn-bg-val').textContent = c.bg;
+    }
+
+    // Event listeners
+    [typeSelect, sizeSlider, densitySlider, angleSlider, fgSlider, bgSlider].forEach(function (el) {
+      el.addEventListener('input', generatePattern);
+      el.addEventListener('change', generatePattern);
+    });
+
+    document.getElementById('mn-generate').addEventListener('click', generatePattern);
+
+    document.getElementById('mn-randomize').addEventListener('click', function () {
+      var types = ['stripes', 'grid', 'dots', 'checkerboard', 'waves', 'concentric', 'conic'];
+      typeSelect.value = types[Math.floor(Math.random() * types.length)];
+      sizeSlider.value = Math.floor(Math.random() * 100) + 10;
+      densitySlider.value = Math.floor(Math.random() * 70) + 15;
+      angleSlider.value = Math.floor(Math.random() * 360);
+      fgSlider.value = Math.floor(Math.random() * 120);
+      bgSlider.value = Math.floor(Math.random() * 120) + 135;
+      generatePattern();
+    });
+
+    document.getElementById('mn-export').addEventListener('click', function () {
+      var text = cssOutput.textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      }
+      var btn = document.getElementById('mn-export');
+      var orig = btn.textContent;
+      btn.textContent = 'COPIED';
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    });
+
+    // Preset swatches
+    document.querySelectorAll('.mn-preset-swatch').forEach(function (swatch) {
+      swatch.addEventListener('click', function () {
+        var style = swatch.getAttribute('style');
+        patternBox.setAttribute('style', style);
+        var cssText = style.replace(/;/g, ';\n').trim();
+        cssOutput.textContent = cssText;
+      });
+    });
+
+    // Initial generation
+    generatePattern();
+  })();
+  </script>
+</body>
+</html>

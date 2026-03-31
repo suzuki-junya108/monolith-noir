@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ── The Gallery Entrance ── */
+
+    .mn-auth-floor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: var(--surface);
+      padding: var(--sp-5);
+    }
+
+    .mn-auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface-container-lowest);
+      padding: var(--sp-6) var(--sp-5);
+    }
+
+    /* Logo mark */
+    .mn-auth-logo {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--sp-5);
+    }
+
+    .mn-auth-title {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--sp-1);
+    }
+
+    .mn-auth-sub {
+      font-size: var(--t-body);
+      color: var(--on-surface-subtle);
+      margin-bottom: var(--sp-5);
+    }
+
+    /* Form elements */
+    .mn-form-group {
+      margin-bottom: var(--sp-3);
+    }
+
+    .mn-form-label {
+      display: block;
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      margin-bottom: 6px;
+    }
+
+    .mn-form-input {
+      width: 100%;
+      padding: var(--sp-2);
+      font-family: var(--font-body);
+      font-size: var(--t-body);
+      color: var(--on-surface);
+      background: var(--surface);
+      border: none;
+      outline: none;
+      transition: background var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-form-input:focus {
+      background: var(--surface-container-high);
+    }
+
+    .mn-form-input::placeholder {
+      color: var(--on-surface-disabled);
+    }
+
+    .mn-form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--sp-3);
+    }
+
+    .mn-form-check {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+      font-size: var(--t-body);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .mn-form-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .mn-form-forgot {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-form-submit {
+      width: 100%;
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-body);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: opacity var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-form-submit:hover {
+      opacity: 0.85;
+    }
+
+    /* Divider: No-Line Rule -- use surface tone shift */
+    .mn-form-divider {
+      height: var(--sp-1);
+      background: var(--surface);
+      border: none;
+      margin: var(--sp-4) 0;
+    }
+
+    .mn-form-footer {
+      font-size: var(--t-body);
+      color: var(--on-surface-subtle);
+      text-align: center;
+    }
+
+    .mn-form-footer a {
+      font-weight: 700;
+      color: var(--on-surface);
+      text-decoration: underline;
+      margin-left: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .mn-auth-card {
+        padding: var(--sp-4) var(--sp-3);
+      }
+    }
+  </style>
+</head>
+<body data-page="login">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+    <div class="mn-auth-floor">
+      <div class="mn-auth-card">
+
+        <!-- Logo Mark -->
+        <div class="mn-auth-logo" aria-hidden="true">MN</div>
+
+        <!-- Editorial Label -->
+        <span class="mn-label" style="margin-bottom:var(--sp-3);display:block">AUTHENTICATION</span>
+
+        <!-- Title -->
+        <h1 class="mn-auth-title" data-i18n="login.title">SIGN IN</h1>
+        <p class="mn-auth-sub" data-i18n="login.subtitle">Enter your credentials to continue</p>
+
+        <!-- Form -->
+        <form onsubmit="return false;">
+          <div class="mn-form-group">
+            <label class="mn-form-label" for="login-email" data-i18n="login.email_label">EMAIL</label>
+            <input class="mn-form-input" type="email" id="login-email" data-i18n-placeholder="login.email_placeholder" placeholder="name@example.com" autocomplete="email">
+          </div>
+
+          <div class="mn-form-group">
+            <label class="mn-form-label" for="login-password" data-i18n="login.password_label">PASSWORD</label>
+            <input class="mn-form-input" type="password" id="login-password" data-i18n-placeholder="login.password_placeholder" placeholder="Enter password" autocomplete="current-password">
+          </div>
+
+          <div class="mn-form-row">
+            <label class="mn-form-check">
+              <input type="checkbox">
+              <span data-i18n="login.remember">Remember me</span>
+            </label>
+            <a href="#" class="mn-form-forgot" data-i18n="login.forgot">FORGOT PASSWORD</a>
+          </div>
+
+          <button type="submit" class="mn-form-submit" data-i18n="login.submit">SIGN IN</button>
+        </form>
+
+        <!-- Divider -->
+        <div class="mn-form-divider"></div>
+
+        <!-- Register link -->
+        <p class="mn-form-footer">
+          <span data-i18n="login.no_account">No account?</span>
+          <a href="register.html" data-i18n="login.create_account">Create one</a>
+        </p>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

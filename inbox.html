@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Inbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .mn-inbox-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* Message list */
+    .mn-inbox-list {
+      background: var(--surface);
+      overflow-y: auto;
+      max-height: calc(100vh - 80px);
+    }
+
+    .mn-inbox-list__header {
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--surface-container-low);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .mn-inbox-list__count {
+      font-family: var(--font-mono);
+      font-size: var(--t-label);
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-inbox-item {
+      display: grid;
+      grid-template-columns: 6px 1fr auto;
+      gap: var(--sp-2);
+      padding: var(--sp-2) var(--sp-3);
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-default);
+    }
+
+    /* Alternating backgrounds instead of borders */
+    .mn-inbox-item:nth-child(odd) {
+      background: var(--surface-container-lowest);
+    }
+
+    .mn-inbox-item:nth-child(even) {
+      background: var(--surface);
+    }
+
+    .mn-inbox-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .mn-inbox-item--active {
+      background: var(--surface-container-high) !important;
+    }
+
+    .mn-inbox-item__indicator {
+      width: 6px;
+      height: 6px;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .mn-inbox-item__indicator--unread {
+      background: var(--primary);
+    }
+
+    .mn-inbox-item__body {
+      min-width: 0;
+    }
+
+    .mn-inbox-item__sender {
+      font-size: var(--t-body);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mn-inbox-item--read .mn-inbox-item__sender {
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .mn-inbox-item__subject {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .mn-inbox-item__preview {
+      font-size: 12px;
+      color: var(--on-surface-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .mn-inbox-item__time {
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      color: var(--on-surface-disabled);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* Message preview */
+    .mn-inbox-preview {
+      background: var(--surface-container-lowest);
+      padding: var(--sp-5);
+      overflow-y: auto;
+      max-height: calc(100vh - 80px);
+    }
+
+    .mn-inbox-preview__header {
+      margin-bottom: var(--sp-4);
+    }
+
+    .mn-inbox-preview__subject {
+      font-size: var(--t-metric);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .mn-inbox-preview__meta {
+      display: flex;
+      gap: var(--sp-4);
+      margin-top: var(--sp-2);
+      flex-wrap: wrap;
+    }
+
+    .mn-inbox-preview__meta-item {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+    }
+
+    .mn-inbox-preview__meta-item span {
+      color: var(--on-surface);
+      margin-left: 4px;
+    }
+
+    .mn-inbox-preview__actions {
+      display: flex;
+      gap: var(--sp-2);
+      margin-top: var(--sp-3);
+      padding-bottom: var(--sp-3);
+      /* No-Line Rule: surface shift below */
+    }
+
+    .mn-inbox-preview__body {
+      padding-top: var(--sp-4);
+      background: var(--surface);
+      margin: 0 calc(-1 * var(--sp-5));
+      padding: var(--sp-4) var(--sp-5);
+      font-size: var(--t-body);
+      line-height: 1.8;
+      color: var(--on-surface-variant);
+    }
+
+    .mn-inbox-preview__body p {
+      margin-bottom: var(--sp-3);
+      max-width: 640px;
+    }
+
+    .mn-inbox-preview__body .mn-inbox-preview__signature {
+      margin-top: var(--sp-4);
+      font-size: var(--t-body);
+      color: var(--on-surface-subtle);
+    }
+
+    @media (max-width: 768px) {
+      .mn-inbox-layout { grid-template-columns: 1fr; }
+      .mn-inbox-preview { display: none; }
+      .mn-inbox-layout--preview-open .mn-inbox-list { display: none; }
+      .mn-inbox-layout--preview-open .mn-inbox-preview { display: block; }
+    }
+  </style>
+</head>
+<body data-page="inbox">
+  <div id="mn-nav"></div>
+  <main class="mn-main">
+
+    <div class="mn-page-header">
+      <div>
+        <h1 class="mn-page-title" data-i18n="inbox.title">INBOX</h1>
+        <p class="mn-page-sub" data-i18n="inbox.subtitle">4 unread messages</p>
+      </div>
+      <div style="display:flex; gap:var(--sp-2)">
+        <button class="mn-btn mn-btn--sm mn-btn--outline" data-i18n="inbox.compose">COMPOSE</button>
+      </div>
+    </div>
+
+    <div class="mn-inbox-layout">
+
+      <div class="mn-inbox-list">
+        <div class="mn-inbox-list__header">
+          <span class="mn-label" data-i18n="inbox.all_messages">ALL MESSAGES</span>
+          <span class="mn-inbox-list__count">12 TOTAL</span>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--active">
+          <div class="mn-inbox-item__indicator mn-inbox-item__indicator--unread"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_1">Yuki Nakamura</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_1">Design system review notes</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_1">I've reviewed the latest token updates and have some suggestions regarding the surface scale hierarchy...</div>
+          </div>
+          <div class="mn-inbox-item__time">14:32</div>
+        </div>
+
+        <div class="mn-inbox-item">
+          <div class="mn-inbox-item__indicator mn-inbox-item__indicator--unread"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_2">Kai Morimoto</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_2">Component library v2 proposal</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_2">Attached is the updated proposal for the v2 component library. Key changes include new bento grid variants...</div>
+          </div>
+          <div class="mn-inbox-item__time">12:18</div>
+        </div>
+
+        <div class="mn-inbox-item">
+          <div class="mn-inbox-item__indicator mn-inbox-item__indicator--unread"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_3">Ren Ishikawa</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_3">Gallery curation meeting</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_3">Confirming our meeting for Thursday at 15:00. We need to finalize the selection for the monochrome series...</div>
+          </div>
+          <div class="mn-inbox-item__time">11:04</div>
+        </div>
+
+        <div class="mn-inbox-item">
+          <div class="mn-inbox-item__indicator mn-inbox-item__indicator--unread"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_4">System Notification</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_4">Build #847 completed</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_4">Production build completed successfully. All 142 tests passed. Bundle size: 24.8kb gzipped...</div>
+          </div>
+          <div class="mn-inbox-item__time">09:30</div>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--read">
+          <div class="mn-inbox-item__indicator"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_5">Haruto Sato</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_5">Re: Typography scale refinements</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_5">Agreed on the staccato rhythm approach. The extreme size contrast between micro and hero creates exactly the tension we need...</div>
+          </div>
+          <div class="mn-inbox-item__time">YESTERDAY</div>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--read">
+          <div class="mn-inbox-item__indicator"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_6">Mei Fujiwara</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_6">Icon sprite optimization</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_6">The SVG sprite has been optimized. Reduced from 48 icons to 36 essential symbols. File size dropped by 40%...</div>
+          </div>
+          <div class="mn-inbox-item__time">YESTERDAY</div>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--read">
+          <div class="mn-inbox-item__indicator"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_7">Aoi Yamamoto</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_7">Client presentation feedback</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_7">Great presentation yesterday. The client was particularly impressed by the no-line rule demonstration...</div>
+          </div>
+          <div class="mn-inbox-item__time">MAR 27</div>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--read">
+          <div class="mn-inbox-item__indicator"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_8">Sota Kimura</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_8">Accessibility audit results</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_8">Completed the WCAG 2.1 AA audit. Overall score: 94%. Two minor contrast issues found in tertiary text elements...</div>
+          </div>
+          <div class="mn-inbox-item__time">MAR 26</div>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--read">
+          <div class="mn-inbox-item__indicator"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_9">Hina Watanabe</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_9">Pattern generator feature request</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_9">Could we add conic-gradient support to the pattern generator? Would be useful for creating radial compositions...</div>
+          </div>
+          <div class="mn-inbox-item__time">MAR 25</div>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--read">
+          <div class="mn-inbox-item__indicator"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_10">Takumi Endo</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_10">Sprint retrospective notes</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_10">Sharing the retro notes from Friday. Key takeaways: surface transitions are working well, need more skeleton states...</div>
+          </div>
+          <div class="mn-inbox-item__time">MAR 24</div>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--read">
+          <div class="mn-inbox-item__indicator"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_11">Riko Tanaka</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_11">Blog content calendar</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_11">Here is the updated editorial calendar for Q2. Three articles planned around the void-and-form theme...</div>
+          </div>
+          <div class="mn-inbox-item__time">MAR 23</div>
+        </div>
+
+        <div class="mn-inbox-item mn-inbox-item--read">
+          <div class="mn-inbox-item__indicator"></div>
+          <div class="mn-inbox-item__body">
+            <div class="mn-inbox-item__sender" data-i18n="inbox.sender_12">Yuto Kobayashi</div>
+            <div class="mn-inbox-item__subject" data-i18n="inbox.subject_12">Tone mode dark variant</div>
+            <div class="mn-inbox-item__preview" data-i18n="inbox.preview_12">I've been experimenting with a fully inverted tone mode. Attached mockups show the void surface as default...</div>
+          </div>
+          <div class="mn-inbox-item__time">MAR 22</div>
+        </div>
+      </div>
+
+      <div class="mn-inbox-preview">
+        <div class="mn-inbox-preview__header">
+          <h2 class="mn-inbox-preview__subject" data-i18n="inbox.preview_subject">Design system review notes</h2>
+          <div class="mn-inbox-preview__meta">
+            <div class="mn-inbox-preview__meta-item" data-i18n="inbox.preview_from">FROM <span>Yuki Nakamura</span></div>
+            <div class="mn-inbox-preview__meta-item" data-i18n="inbox.preview_to">TO <span>Design Team</span></div>
+            <div class="mn-inbox-preview__meta-item" data-i18n="inbox.preview_date">DATE <span>2026.03.30 14:32</span></div>
+          </div>
+          <div class="mn-inbox-preview__actions">
+            <button class="mn-btn mn-btn--sm mn-btn--primary" data-i18n="inbox.reply">REPLY</button>
+            <button class="mn-btn mn-btn--sm mn-btn--outline" data-i18n="inbox.forward">FORWARD</button>
+            <button class="mn-btn mn-btn--sm mn-btn--outline" data-i18n="inbox.archive">ARCHIVE</button>
+          </div>
+        </div>
+        <div class="mn-inbox-preview__body">
+          <p data-i18n="inbox.body_p1">Hi team,</p>
+          <p data-i18n="inbox.body_p2">I've reviewed the latest token updates and have some suggestions regarding the surface scale hierarchy. The current 5-step scale (surface-0 through surface-4) works well for most layouts, but I noticed we could benefit from an additional intermediate step between surface-2 and surface-3.</p>
+          <p data-i18n="inbox.body_p3">The gap between #F3F3F3 and #EEEEEE is subtle enough that some panel transitions feel almost invisible on certain displays. Adding a surface-2.5 at approximately #F0F0F0 would give us more granular control over sidebar-to-content transitions.</p>
+          <p data-i18n="inbox.body_p4">Additionally, the frosted glass surface (surface-glass) performs beautifully on the analytics topbar. I recommend we extend its use to sticky table headers and modal overlays as well.</p>
+          <p data-i18n="inbox.body_p5">Key items for discussion:</p>
+          <p data-i18n="inbox.body_p6">1. Surface scale expansion (5 to 6 steps)<br>2. Glass surface usage guidelines<br>3. Dark mode token mapping<br>4. Motion token refinements for page transitions</p>
+          <p data-i18n="inbox.body_p7">Let's discuss in Thursday's review session.</p>
+          <div class="mn-inbox-preview__signature" data-i18n="inbox.signature">Best regards,<br>Yuki Nakamura<br>Design Systems Lead</div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

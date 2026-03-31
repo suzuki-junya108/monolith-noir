@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Error States</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .mn-errors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .mn-errors-panel {
+      padding: var(--sp-5);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mn-errors-panel:nth-child(4n+1) { background: var(--surface-container-lowest); }
+    .mn-errors-panel:nth-child(4n+2) { background: var(--surface); }
+    .mn-errors-panel:nth-child(4n+3) { background: var(--surface-container-low); }
+    .mn-errors-panel:nth-child(4n+4) { background: var(--surface-container-lowest); }
+
+    .mn-errors-panel--full {
+      grid-column: 1 / -1;
+    }
+
+    .mn-errors-panel__label {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-disabled);
+      margin-bottom: var(--sp-3);
+    }
+
+    /* 404 Error */
+    .mn-error-404 {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .mn-error-404__code {
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+
+    .mn-error-404__title {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-top: var(--sp-2);
+    }
+
+    .mn-error-404__desc {
+      font-size: var(--t-body);
+      color: var(--on-surface-subtle);
+      margin-top: var(--sp-1);
+      max-width: 320px;
+    }
+
+    /* Empty state */
+    .mn-empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .mn-empty-state__icon {
+      width: 80px;
+      height: 80px;
+      background: var(--surface-container-high);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--sp-3);
+    }
+
+    .mn-empty-state__icon-inner {
+      width: 32px;
+      height: 32px;
+      background: var(--surface-container-highest);
+    }
+
+    .mn-empty-state__title {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .mn-empty-state__desc {
+      font-size: var(--t-body);
+      color: var(--on-surface-subtle);
+      margin-top: var(--sp-1);
+      max-width: 280px;
+    }
+
+    /* 500 Error */
+    .mn-error-500 {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--surface-dark);
+      color: var(--on-surface-inv);
+      margin: calc(-1 * var(--sp-5));
+      padding: var(--sp-5);
+    }
+
+    .mn-error-500__code {
+      font-size: 80px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .mn-error-500__title {
+      font-size: var(--t-metric-sm);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: var(--sp-2);
+      opacity: 0.7;
+    }
+
+    .mn-error-500__desc {
+      font-size: var(--t-body);
+      opacity: 0.5;
+      margin-top: var(--sp-1);
+      max-width: 300px;
+    }
+
+    /* Toast notifications */
+    .mn-toasts {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      flex: 1;
+    }
+
+    .mn-toast {
+      display: grid;
+      grid-template-columns: 6px 1fr auto;
+      gap: var(--sp-2);
+      padding: var(--sp-2) var(--sp-3);
+      align-items: center;
+    }
+
+    .mn-toast:nth-child(odd) { background: var(--surface-container-lowest); }
+    .mn-toast:nth-child(even) { background: var(--surface-container-high); }
+
+    .mn-toast__dot {
+      width: 6px;
+      height: 6px;
+    }
+
+    .mn-toast__dot--info { background: #C0C0C0; }
+    .mn-toast__dot--warning { background: #8A8A8A; }
+    .mn-toast__dot--error { background: var(--primary); }
+    .mn-toast__dot--success { background: #4A4A4A; }
+
+    .mn-toast__content {}
+
+    .mn-toast__title {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .mn-toast__desc {
+      font-size: 12px;
+      color: var(--on-surface-subtle);
+      margin-top: 2px;
+    }
+
+    .mn-toast__close {
+      font-size: 14px;
+      color: var(--on-surface-disabled);
+      padding: 4px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: color var(--dur-fast);
+    }
+
+    .mn-toast__close:hover {
+      color: var(--on-surface);
+    }
+
+    /* Skeleton loading */
+    .mn-skeleton {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      flex: 1;
+    }
+
+    .mn-skeleton__line {
+      height: 12px;
+      background: var(--surface-container-highest);
+      animation: mn-skeleton-pulse 1.5s ease-in-out infinite;
+    }
+
+    .mn-skeleton__line--short { width: 40%; }
+    .mn-skeleton__line--medium { width: 70%; }
+    .mn-skeleton__line--long { width: 90%; }
+    .mn-skeleton__line--full { width: 100%; }
+
+    .mn-skeleton__block {
+      height: 120px;
+      background: var(--surface-container-high);
+      animation: mn-skeleton-pulse 1.5s ease-in-out infinite;
+      animation-delay: 0.2s;
+    }
+
+    .mn-skeleton__row {
+      display: flex;
+      gap: var(--sp-2);
+    }
+
+    .mn-skeleton__circle {
+      width: 40px;
+      height: 40px;
+      background: var(--surface-container-highest);
+      flex-shrink: 0;
+      animation: mn-skeleton-pulse 1.5s ease-in-out infinite;
+    }
+
+    .mn-skeleton__group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @keyframes mn-skeleton-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Dialog/Modal */
+    .mn-dialog-demo {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mn-dialog {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface-container-lowest);
+      box-shadow: var(--shadow-float);
+    }
+
+    .mn-dialog__header {
+      padding: var(--sp-3);
+      background: var(--surface-dark);
+      color: var(--on-surface-inv);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mn-dialog__title {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .mn-dialog__close {
+      color: var(--on-surface-inv);
+      opacity: 0.5;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: opacity var(--dur-fast);
+    }
+
+    .mn-dialog__close:hover { opacity: 1; }
+
+    .mn-dialog__body {
+      padding: var(--sp-3);
+    }
+
+    .mn-dialog__text {
+      font-size: var(--t-body);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    .mn-dialog__actions {
+      display: flex;
+      gap: var(--sp-2);
+      justify-content: flex-end;
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--surface-container-low);
+    }
+
+    @media (max-width: 768px) {
+      .mn-errors-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="errors">
+  <div id="mn-nav"></div>
+  <main class="mn-main">
+
+    <div class="mn-page-header">
+      <div>
+        <h1 class="mn-page-title" data-i18n="errors.title">ERROR STATES</h1>
+        <p class="mn-page-sub" data-i18n="errors.subtitle">Demonstration of error, empty, and loading states</p>
+      </div>
+    </div>
+
+    <div class="mn-errors-grid">
+
+      <!-- 404 Not Found -->
+      <div class="mn-errors-panel">
+        <div class="mn-errors-panel__label" data-i18n="errors.label_404">404 NOT FOUND</div>
+        <div class="mn-error-404">
+          <div class="mn-error-404__code">404</div>
+          <div class="mn-error-404__title" data-i18n="errors.page_not_found">PAGE NOT FOUND</div>
+          <div class="mn-error-404__desc" data-i18n="errors.desc_404">The page you are looking for does not exist or has been moved to another location.</div>
+          <a href="index.html" class="mn-btn mn-btn--sm mn-btn--primary" style="margin-top:var(--sp-3)" data-i18n="errors.go_home">GO HOME</a>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="mn-errors-panel">
+        <div class="mn-errors-panel__label" data-i18n="errors.label_empty">EMPTY STATE</div>
+        <div class="mn-empty-state">
+          <div class="mn-empty-state__icon">
+            <div class="mn-empty-state__icon-inner"></div>
+          </div>
+          <div class="mn-empty-state__title" data-i18n="errors.no_data">NO DATA AVAILABLE</div>
+          <div class="mn-empty-state__desc" data-i18n="errors.desc_empty">There are no items to display. Create your first item to get started.</div>
+          <button class="mn-btn mn-btn--sm mn-btn--outline" style="margin-top:var(--sp-3)" data-i18n="errors.create_item">CREATE ITEM</button>
+        </div>
+      </div>
+
+      <!-- 500 Server Error -->
+      <div class="mn-errors-panel">
+        <div class="mn-error-500">
+          <div class="mn-error-500__code">500</div>
+          <div class="mn-error-500__title" data-i18n="errors.server_error">SERVER ERROR</div>
+          <div class="mn-error-500__desc" data-i18n="errors.desc_500">An unexpected error occurred on the server. Please try again later or contact support.</div>
+          <button class="mn-btn mn-btn--sm mn-btn--outline" style="margin-top:var(--sp-3); color:var(--on-surface-inv); border-color:rgba(255,255,255,0.3)" data-i18n="errors.retry">RETRY</button>
+        </div>
+      </div>
+
+      <!-- Toast Notifications -->
+      <div class="mn-errors-panel">
+        <div class="mn-errors-panel__label" data-i18n="errors.label_toasts">TOAST NOTIFICATIONS</div>
+        <div class="mn-toasts">
+          <div class="mn-toast">
+            <div class="mn-toast__dot mn-toast__dot--info"></div>
+            <div class="mn-toast__content">
+              <div class="mn-toast__title" data-i18n="errors.toast_info">INFO</div>
+              <div class="mn-toast__desc" data-i18n="errors.toast_info_desc">Your session will expire in 15 minutes.</div>
+            </div>
+            <button class="mn-toast__close" aria-label="Dismiss">X</button>
+          </div>
+          <div class="mn-toast">
+            <div class="mn-toast__dot mn-toast__dot--warning"></div>
+            <div class="mn-toast__content">
+              <div class="mn-toast__title" data-i18n="errors.toast_warning">WARNING</div>
+              <div class="mn-toast__desc" data-i18n="errors.toast_warning_desc">Storage usage is at 89%. Consider archiving old files.</div>
+            </div>
+            <button class="mn-toast__close" aria-label="Dismiss">X</button>
+          </div>
+          <div class="mn-toast">
+            <div class="mn-toast__dot mn-toast__dot--error"></div>
+            <div class="mn-toast__content">
+              <div class="mn-toast__title" data-i18n="errors.toast_error">ERROR</div>
+              <div class="mn-toast__desc" data-i18n="errors.toast_error_desc">Failed to save changes. Check your connection and retry.</div>
+            </div>
+            <button class="mn-toast__close" aria-label="Dismiss">X</button>
+          </div>
+          <div class="mn-toast">
+            <div class="mn-toast__dot mn-toast__dot--success"></div>
+            <div class="mn-toast__content">
+              <div class="mn-toast__title" data-i18n="errors.toast_success">SUCCESS</div>
+              <div class="mn-toast__desc" data-i18n="errors.toast_success_desc">All changes have been saved successfully.</div>
+            </div>
+            <button class="mn-toast__close" aria-label="Dismiss">X</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skeleton Loading -->
+      <div class="mn-errors-panel">
+        <div class="mn-errors-panel__label" data-i18n="errors.label_skeleton">SKELETON LOADING</div>
+        <div class="mn-skeleton">
+          <div class="mn-skeleton__line mn-skeleton__line--short"></div>
+          <div class="mn-skeleton__block"></div>
+          <div class="mn-skeleton__line mn-skeleton__line--full"></div>
+          <div class="mn-skeleton__line mn-skeleton__line--long"></div>
+          <div class="mn-skeleton__line mn-skeleton__line--medium"></div>
+          <div style="height:var(--sp-2)"></div>
+          <div class="mn-skeleton__row">
+            <div class="mn-skeleton__circle"></div>
+            <div class="mn-skeleton__group">
+              <div class="mn-skeleton__line mn-skeleton__line--medium"></div>
+              <div class="mn-skeleton__line mn-skeleton__line--short"></div>
+            </div>
+          </div>
+          <div class="mn-skeleton__row">
+            <div class="mn-skeleton__circle"></div>
+            <div class="mn-skeleton__group">
+              <div class="mn-skeleton__line mn-skeleton__line--long"></div>
+              <div class="mn-skeleton__line mn-skeleton__line--short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dialog/Modal -->
+      <div class="mn-errors-panel">
+        <div class="mn-errors-panel__label" data-i18n="errors.label_dialog">DIALOG / MODAL</div>
+        <div class="mn-dialog-demo">
+          <div class="mn-dialog">
+            <div class="mn-dialog__header">
+              <div class="mn-dialog__title" data-i18n="errors.dialog_title">CONFIRM ACTION</div>
+              <button class="mn-dialog__close" aria-label="Close">X</button>
+            </div>
+            <div class="mn-dialog__body">
+              <p class="mn-dialog__text" data-i18n="errors.dialog_text">Are you sure you want to delete this item? This action cannot be undone and all associated data will be permanently removed.</p>
+            </div>
+            <div class="mn-dialog__actions">
+              <button class="mn-btn mn-btn--sm mn-btn--outline" data-i18n="errors.dialog_cancel">CANCEL</button>
+              <button class="mn-btn mn-btn--sm mn-btn--primary" data-i18n="errors.dialog_confirm">DELETE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

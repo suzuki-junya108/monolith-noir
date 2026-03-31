@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — 404</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ── The Empty Room ── */
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mn-void {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+      background: var(--surface-dark);
+      color: var(--on-surface-inv);
+      text-align: center;
+      padding: var(--sp-5);
+      position: relative;
+    }
+
+    .mn-void__code {
+      font-size: 180px;
+      font-weight: 700;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      color: var(--on-surface-inv);
+    }
+
+    .mn-void__title {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: var(--sp-4);
+    }
+
+    .mn-void__desc {
+      font-size: var(--t-body);
+      color: rgba(255, 255, 255, 0.25);
+      margin-top: var(--sp-2);
+      max-width: 400px;
+      line-height: 1.8;
+    }
+
+    .mn-void__link {
+      display: inline-block;
+      margin-top: var(--sp-6);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-inv);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: opacity var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-void__link:hover {
+      opacity: 0.6;
+    }
+
+    .mn-void__footer {
+      position: absolute;
+      bottom: var(--sp-4);
+      font-size: var(--t-micro);
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 768px) {
+      .mn-void__code { font-size: 120px; }
+    }
+
+    @media (max-width: 480px) {
+      .mn-void__code { font-size: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mn-void">
+    <div class="mn-void__code" data-i18n="error404.code">404</div>
+    <div class="mn-void__title" data-i18n="error404.title">PAGE NOT FOUND</div>
+    <p class="mn-void__desc" data-i18n="error404.desc">The page you are looking for does not exist. It may have been moved, deleted, or perhaps never existed in the first place. Such is the void.</p>
+    <a href="index.html" class="mn-void__link" data-i18n="error404.link">RETURN HOME</a>
+    <div class="mn-void__footer" data-i18n="error404.footer">MONOLITH NOIR v1.0</div>
+  </div>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

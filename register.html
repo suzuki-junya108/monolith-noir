@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="register">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+    <div class="mn-auth-wrap">
+      <div class="mn-auth-card mn-auth-card--wide">
+
+        <!-- Logo -->
+        <div class="mn-auth-logo" aria-hidden="true">MN</div>
+
+        <!-- Title -->
+        <h1 style="font-size:var(--t-metric-sm);font-weight:700;letter-spacing:-0.02em;margin-bottom:var(--sp-1);" data-i18n="register.title">CREATE ACCOUNT</h1>
+        <p style="font-size:var(--t-body);color:var(--on-surface-subtle);margin-bottom:var(--sp-3);" data-i18n="register.subtitle">Join the brutalist gallery</p>
+
+        <!-- Step indicator -->
+        <div class="mn-steps">
+          <div class="mn-step mn-step--active">
+            <span class="mn-step__num">1</span>
+            <span data-i18n="register.step_identity">IDENTITY</span>
+          </div>
+          <div class="mn-step">
+            <span class="mn-step__num">2</span>
+            <span data-i18n="register.step_credentials">CREDENTIALS</span>
+          </div>
+          <div class="mn-step">
+            <span class="mn-step__num">3</span>
+            <span data-i18n="register.step_confirm">CONFIRM</span>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form onsubmit="return false;" style="display:flex;flex-direction:column;gap:var(--sp-3);">
+
+          <div class="mn-form-row">
+            <div class="mn-form-group">
+              <label class="mn-form-label" for="reg-first" data-i18n="register.first_name_label">FIRST NAME</label>
+              <input class="mn-form-input" type="text" id="reg-first" data-i18n-placeholder="register.first_name_placeholder" placeholder="First name" autocomplete="given-name">
+            </div>
+            <div class="mn-form-group">
+              <label class="mn-form-label" for="reg-last" data-i18n="register.last_name_label">LAST NAME</label>
+              <input class="mn-form-input" type="text" id="reg-last" data-i18n-placeholder="register.last_name_placeholder" placeholder="Last name" autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="mn-form-group">
+            <label class="mn-form-label" for="reg-email" data-i18n="register.email_label">EMAIL</label>
+            <input class="mn-form-input" type="email" id="reg-email" data-i18n-placeholder="register.email_placeholder" placeholder="name@example.com" autocomplete="email">
+          </div>
+
+          <div class="mn-form-group">
+            <label class="mn-form-label" for="reg-password" data-i18n="register.password_label">PASSWORD</label>
+            <input class="mn-form-input" type="password" id="reg-password" data-i18n-placeholder="register.password_placeholder" placeholder="Minimum 8 characters" autocomplete="new-password">
+            <span class="mn-form-help" data-i18n="register.password_help">Use at least 8 characters with mixed case and numbers</span>
+          </div>
+
+          <div class="mn-form-group">
+            <label class="mn-form-label" for="reg-password-confirm" data-i18n="register.password_confirm_label">CONFIRM PASSWORD</label>
+            <input class="mn-form-input" type="password" id="reg-password-confirm" data-i18n-placeholder="register.password_confirm_placeholder" placeholder="Repeat password" autocomplete="new-password">
+          </div>
+
+          <label class="mn-checkbox">
+            <input type="checkbox">
+            <span class="mn-checkbox__box"></span>
+            <span data-i18n="register.terms">I agree to the Terms of Service and Privacy Policy</span>
+          </label>
+
+          <button type="submit" class="mn-btn mn-btn--primary" style="width:100%;justify-content:center;margin-top:var(--sp-1);" data-i18n="register.submit">CREATE ACCOUNT</button>
+
+        </form>
+
+        <!-- Divider -->
+        <hr class="mn-form-divider">
+
+        <!-- Login link -->
+        <p style="font-size:var(--t-body);color:var(--on-surface-subtle);text-align:center;">
+          <span data-i18n="register.has_account">Already have an account?</span>
+          <a href="login.html" style="font-weight:700;color:var(--on-surface);margin-left:4px;" data-i18n="register.sign_in">Sign in</a>
+        </p>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+</body>
+</html>

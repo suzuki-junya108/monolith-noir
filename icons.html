@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Icon System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .mn-icons-body { padding: var(--sp-4) var(--sp-5); }
+
+    .mn-icon-section {
+      margin-bottom: var(--sp-5);
+    }
+
+    .mn-icon-section__title {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--on-surface-subtle);
+      text-transform: uppercase;
+      margin-bottom: var(--sp-2);
+      padding-bottom: var(--sp-1);
+      /* No-Line Rule: surface shift instead of border */
+      background: var(--surface-container-lowest);
+      padding: var(--sp-1) var(--sp-2);
+    }
+
+    .mn-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--sp-2);
+    }
+
+    .mn-icon-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-1);
+      padding: var(--sp-3) var(--sp-2);
+      background: var(--surface-container-lowest);
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-default),
+                  color var(--dur-fast) var(--ease-default);
+      position: relative;
+      text-align: center;
+    }
+
+    .mn-icon-card:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .mn-icon-card:hover .mn-icon-card__name {
+      color: #FFFFFF;
+      opacity: 0.6;
+    }
+
+    .mn-icon-card:hover .mn-icon {
+      color: #FFFFFF;
+    }
+
+    .mn-icon-card__name {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 400;
+      color: var(--on-surface-subtle);
+      transition: color var(--dur-fast) var(--ease-default);
+      word-break: break-all;
+    }
+
+    .mn-icon-card__toast {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #FFFFFF;
+      background: var(--primary);
+      padding: 2px 6px;
+      opacity: 0;
+      transition: opacity var(--dur-fast);
+      pointer-events: none;
+    }
+
+    .mn-icon-card__toast--visible {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .mn-icons-body { padding: var(--sp-3); }
+      .mn-icon-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .mn-icons-body { padding: var(--sp-2); }
+      .mn-icon-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+    }
+  </style>
+</head>
+<body data-page="icons">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- PAGE HEADER -->
+    <div class="mn-page-header">
+      <div>
+        <h1 class="mn-page-title" data-i18n="icons_page.title">ICON<br>SYSTEM</h1>
+        <p class="mn-page-sub" data-i18n="icons_page.subtitle">Noir Glyphs — Bold/Filled, 90° geometry</p>
+      </div>
+      <span class="mn-label" data-i18n="icons_page.count" id="mn-icon-count"></span>
+    </div>
+
+    <div class="mn-icons-body">
+
+      <!-- NAVIGATION -->
+      <div class="mn-icon-section">
+        <div class="mn-icon-section__title" data-i18n="icons_page.cat_navigation">NAVIGATION</div>
+        <div class="mn-icon-grid">
+          <div class="mn-icon-card" data-icon="arrow-right">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-arrow-right"></use></svg>
+            <span class="mn-icon-card__name">arrow-right</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="arrow-left">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-arrow-left"></use></svg>
+            <span class="mn-icon-card__name">arrow-left</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="arrow-up">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-arrow-up"></use></svg>
+            <span class="mn-icon-card__name">arrow-up</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="arrow-down">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-arrow-down"></use></svg>
+            <span class="mn-icon-card__name">arrow-down</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="chevron-right">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-chevron-right"></use></svg>
+            <span class="mn-icon-card__name">chevron-right</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="chevron-down">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-chevron-down"></use></svg>
+            <span class="mn-icon-card__name">chevron-down</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="external">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-external"></use></svg>
+            <span class="mn-icon-card__name">external</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="menu">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-menu"></use></svg>
+            <span class="mn-icon-card__name">menu</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="mn-icon-section">
+        <div class="mn-icon-section__title" data-i18n="icons_page.cat_status">STATUS</div>
+        <div class="mn-icon-grid">
+          <div class="mn-icon-card" data-icon="check">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-check"></use></svg>
+            <span class="mn-icon-card__name">check</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="close">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-close"></use></svg>
+            <span class="mn-icon-card__name">close</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="warning">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-warning"></use></svg>
+            <span class="mn-icon-card__name">warning</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="info">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-info"></use></svg>
+            <span class="mn-icon-card__name">info</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="dot">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-dot"></use></svg>
+            <span class="mn-icon-card__name">dot</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="live">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-live"></use></svg>
+            <span class="mn-icon-card__name">live</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION -->
+      <div class="mn-icon-section">
+        <div class="mn-icon-section__title" data-i18n="icons_page.cat_action">ACTION</div>
+        <div class="mn-icon-grid">
+          <div class="mn-icon-card" data-icon="search">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-search"></use></svg>
+            <span class="mn-icon-card__name">search</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="filter">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-filter"></use></svg>
+            <span class="mn-icon-card__name">filter</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="plus">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-plus"></use></svg>
+            <span class="mn-icon-card__name">plus</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="minus">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-minus"></use></svg>
+            <span class="mn-icon-card__name">minus</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="edit">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-edit"></use></svg>
+            <span class="mn-icon-card__name">edit</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="trash">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-trash"></use></svg>
+            <span class="mn-icon-card__name">trash</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="copy">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-copy"></use></svg>
+            <span class="mn-icon-card__name">copy</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="download">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-download"></use></svg>
+            <span class="mn-icon-card__name">download</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="upload">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-upload"></use></svg>
+            <span class="mn-icon-card__name">upload</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="refresh">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-refresh"></use></svg>
+            <span class="mn-icon-card__name">refresh</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="settings">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-settings"></use></svg>
+            <span class="mn-icon-card__name">settings</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATA -->
+      <div class="mn-icon-section">
+        <div class="mn-icon-section__title" data-i18n="icons_page.cat_data">DATA</div>
+        <div class="mn-icon-grid">
+          <div class="mn-icon-card" data-icon="trend-up">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-trend-up"></use></svg>
+            <span class="mn-icon-card__name">trend-up</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="trend-down">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-trend-down"></use></svg>
+            <span class="mn-icon-card__name">trend-down</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="chart-bar">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-chart-bar"></use></svg>
+            <span class="mn-icon-card__name">chart-bar</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="grid">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-grid"></use></svg>
+            <span class="mn-icon-card__name">grid</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="list">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-list"></use></svg>
+            <span class="mn-icon-card__name">list</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="mn-icon-section">
+        <div class="mn-icon-section__title" data-i18n="icons_page.cat_content">CONTENT</div>
+        <div class="mn-icon-grid">
+          <div class="mn-icon-card" data-icon="image">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-image"></use></svg>
+            <span class="mn-icon-card__name">image</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="file">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-file"></use></svg>
+            <span class="mn-icon-card__name">file</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="folder">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-folder"></use></svg>
+            <span class="mn-icon-card__name">folder</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="link">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-link"></use></svg>
+            <span class="mn-icon-card__name">link</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="tag">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-tag"></use></svg>
+            <span class="mn-icon-card__name">tag</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="bookmark">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-bookmark"></use></svg>
+            <span class="mn-icon-card__name">bookmark</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="star">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-star"></use></svg>
+            <span class="mn-icon-card__name">star</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- UI -->
+      <div class="mn-icon-section">
+        <div class="mn-icon-section__title" data-i18n="icons_page.cat_ui">UI</div>
+        <div class="mn-icon-grid">
+          <div class="mn-icon-card" data-icon="user">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-user"></use></svg>
+            <span class="mn-icon-card__name">user</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="mail">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-mail"></use></svg>
+            <span class="mn-icon-card__name">mail</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="bell">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-bell"></use></svg>
+            <span class="mn-icon-card__name">bell</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="clock">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-clock"></use></svg>
+            <span class="mn-icon-card__name">clock</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="calendar">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-calendar"></use></svg>
+            <span class="mn-icon-card__name">calendar</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="lock">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-lock"></use></svg>
+            <span class="mn-icon-card__name">lock</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="eye">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-eye"></use></svg>
+            <span class="mn-icon-card__name">eye</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="eye-off">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-eye-off"></use></svg>
+            <span class="mn-icon-card__name">eye-off</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="home">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-home"></use></svg>
+            <span class="mn-icon-card__name">home</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+          <div class="mn-icon-card" data-icon="send">
+            <svg class="mn-icon mn-icon--xl"><use href="#mn-icon-send"></use></svg>
+            <span class="mn-icon-card__name">send</span>
+            <span class="mn-icon-card__toast">COPIED</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /icons-body -->
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+  <script>
+    // Count total icons and display
+    (function() {
+      var count = document.querySelectorAll('.mn-icon-card').length;
+      var el = document.getElementById('mn-icon-count');
+      if (el) el.textContent = count + ' GLYPHS';
+    })();
+
+    // Copy icon name to clipboard on click
+    document.querySelectorAll('.mn-icon-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var name = card.getAttribute('data-icon');
+        var snippet = '<svg class="mn-icon"><use href="#mn-icon-' + name + '"></use></svg>';
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(snippet);
+        }
+        var toast = card.querySelector('.mn-icon-card__toast');
+        if (toast) {
+          toast.classList.add('mn-icon-card__toast--visible');
+          setTimeout(function() {
+            toast.classList.remove('mn-icon-card__toast--visible');
+          }, 1200);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

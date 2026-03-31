@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH NOIR — Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* ── The Exhibition Hall ── */
+
+    .mn-gallery-header {
+      padding: var(--sp-6) var(--sp-5) var(--sp-4);
+      background: var(--surface-container-lowest);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .mn-gallery-header__title {
+      font-size: var(--t-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .mn-gallery-header__sub {
+      font-size: var(--t-body);
+      color: var(--on-surface-variant);
+      margin-top: var(--sp-1);
+      line-height: 1.5;
+    }
+
+    .mn-gallery-header__count {
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      white-space: nowrap;
+    }
+
+    /* ── Filter Bar ── */
+    .mn-gallery-filters {
+      display: flex;
+      gap: 0;
+      background: var(--surface-container-high);
+      overflow-x: auto;
+    }
+
+    .mn-gallery-filter {
+      padding: var(--sp-2) var(--sp-3);
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-high);
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-body);
+      white-space: nowrap;
+      transition: background var(--dur-fast) var(--ease-default),
+                  color var(--dur-fast) var(--ease-default);
+    }
+
+    .mn-gallery-filter:hover {
+      background: var(--surface-container-highest);
+    }
+
+    .mn-gallery-filter--active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .mn-gallery-filter--active:hover {
+      background: var(--primary);
+    }
+
+    /* ── Gallery Grid: 4 columns ── */
+    .mn-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      padding: var(--sp-4) var(--sp-5);
+      background: var(--surface);
+    }
+
+    .mn-gallery-item {
+      display: block;
+      transition: opacity var(--dur-normal) var(--ease-default);
+    }
+
+    .mn-gallery-item:hover {
+      opacity: 0.85;
+    }
+
+    .mn-gallery-item__thumb {
+      aspect-ratio: 1 / 1;
+      background: var(--surface-container-highest);
+    }
+
+    .mn-gallery-item__meta {
+      background: var(--surface-container-low);
+      padding: var(--sp-2);
+    }
+
+    .mn-gallery-item:nth-child(even) .mn-gallery-item__meta {
+      background: var(--surface-container-lowest);
+    }
+
+    .mn-gallery-item__id {
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      color: var(--on-surface-disabled);
+    }
+
+    .mn-gallery-item__name {
+      font-size: var(--t-body);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .mn-gallery-item__cat {
+      display: inline-block;
+      font-size: var(--t-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-subtle);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .mn-gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .mn-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: var(--sp-3);
+      }
+      .mn-gallery-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--sp-2);
+        padding: var(--sp-4) var(--sp-3);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mn-gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="gallery">
+  <div id="mn-nav"></div>
+
+  <main class="mn-main">
+
+    <!-- ── Page Header ── -->
+    <div class="mn-gallery-header">
+      <div>
+        <h1 class="mn-gallery-header__title" data-i18n="gallery.page_title">GALLERY</h1>
+        <p class="mn-gallery-header__sub" data-i18n="gallery.page_sub">100 monochromatic pattern studies. Click to explore detail.</p>
+      </div>
+      <span class="mn-gallery-header__count" data-i18n="gallery.count">100 WORKS</span>
+    </div>
+
+    <!-- ── Filter Bar ── -->
+    <div class="mn-gallery-filters">
+      <button class="mn-gallery-filter mn-gallery-filter--active" data-filter="all" data-i18n="gallery.filter_all">ALL</button>
+      <button class="mn-gallery-filter" data-filter="geometric" data-i18n="gallery.filter_geometric">GEOMETRIC</button>
+      <button class="mn-gallery-filter" data-filter="organic" data-i18n="gallery.filter_organic">ORGANIC</button>
+      <button class="mn-gallery-filter" data-filter="linear" data-i18n="gallery.filter_linear">LINEAR</button>
+      <button class="mn-gallery-filter" data-filter="radial" data-i18n="gallery.filter_radial">RADIAL</button>
+      <button class="mn-gallery-filter" data-filter="conic" data-i18n="gallery.filter_conic">CONIC</button>
+      <button class="mn-gallery-filter" data-filter="grid" data-i18n="gallery.filter_grid">GRID</button>
+      <button class="mn-gallery-filter" data-filter="abstract" data-i18n="gallery.filter_abstract">ABSTRACT</button>
+    </div>
+
+    <!-- ── Gallery Grid ── -->
+    <div class="mn-gallery-grid" id="mn-gallery-grid">
+      <!-- Items generated by script below -->
+    </div>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+
+  <script>
+  (function() {
+    'use strict';
+
+    var CATEGORIES = ['geometric', 'organic', 'linear', 'radial', 'conic', 'grid', 'abstract'];
+    var NAMES = [
+      'Diagonal Split', 'Vertical Bars', 'Circle Core', 'Conic Sweep', 'Tri-Band',
+      'Diagonal Hatch', 'Dual Dots', 'Half Divide', 'Checkerboard', 'Gradient Fall',
+      'Fine Grid', 'Concentric Rings', 'Houndstooth', 'Dark Conic', 'Neon Grid',
+      'Triple Dots', 'Wave Bands', 'Quarter Blocks', 'Diagonal Lines', 'Polar Caps',
+      'Wire Grid', 'Quadrant Split', 'Diagonal Band', 'Side Arcs', 'Cross Check',
+      'Hex Pattern', 'Fine Lines', 'Ghost Rings', 'Chevron Cut', 'Diamond Mesh',
+      'Hex Wheel', 'Dual Gradient', 'Radial Glow', 'Vertical Half', 'Corner Blocks',
+      'Target Rings', 'Parallel Stripes', 'Dual Nodes', 'Dark Sweep', 'Zigzag Layer',
+      'Right Half', 'Radial Pulse', 'Steep Lines', 'Corner Arcs', 'Cross Quadrant',
+      'Band Split', 'Dense Grid', 'Dot Matrix', 'Slant Cut', 'Conic Noise',
+      'Arrow Fold', 'Arc Glow', 'Thin Stripes', 'Quarter Turn', 'Vertical Bars Alt',
+      'Double Ring', 'Candy Stripe', 'Overlap Planes', 'Triangle Dots', 'Hex Wheel Alt',
+      'Horizontal Split', 'Spiral Pulse', 'Cross Hatch Alt', 'Star Burst', 'Octagon Grid',
+      'Vertical Bands', 'Dot Field', 'Ribbon Lines', 'Diagonal Wedge', 'Conic Burst',
+      'Radial Glow Alt', 'X Cross', 'Stripe Gradient', 'Asymmetric Arcs', 'Dark Conic Alt',
+      'Barcode', 'Dot Ring', 'Ribbon Fold', 'Arc Stack', 'Corner Quadrants',
+      'Diagonal Stripe', 'Frame Band', 'Multi Ring', 'Grid Overlay', 'Diamond Tile',
+      'Dot Cluster', 'Quarter Shade', 'Center Band', 'Diagonal Weave', 'Arc Sweep',
+      'Conic Fade', 'Stripe Columns', 'Diamond Array', 'Dot Grid Dense', 'Diagonal Mirror',
+      'Conic Segments', 'Grid Lines', 'Polar Discs', 'Stripe Contrast', 'Final Pattern'
+    ];
+
+    var grid = document.getElementById('mn-gallery-grid');
+
+    for (var i = 1; i <= 100; i++) {
+      var cat = CATEGORIES[(i - 1) % CATEGORIES.length];
+      var name = NAMES[i - 1] || 'Pattern ' + i;
+      var id = 'MN-' + String(i).padStart(3, '0');
+
+      var item = document.createElement('a');
+      item.href = 'gallery-detail.html?id=' + i;
+      item.className = 'mn-gallery-item';
+      item.setAttribute('data-category', cat);
+
+      var thumb = document.createElement('div');
+      thumb.className = 'mn-gallery-item__thumb mn-art-' + i;
+
+      var meta = document.createElement('div');
+      meta.className = 'mn-gallery-item__meta';
+
+      var idEl = document.createElement('div');
+      idEl.className = 'mn-gallery-item__id';
+      idEl.textContent = id;
+
+      var nameEl = document.createElement('div');
+      nameEl.className = 'mn-gallery-item__name';
+      nameEl.textContent = name;
+
+      var catEl = document.createElement('span');
+      catEl.className = 'mn-gallery-item__cat';
+      catEl.textContent = cat.toUpperCase();
+
+      meta.appendChild(idEl);
+      meta.appendChild(nameEl);
+      meta.appendChild(catEl);
+      item.appendChild(thumb);
+      item.appendChild(meta);
+      grid.appendChild(item);
+    }
+
+    /* ── Filter functionality ── */
+    var filters = document.querySelectorAll('.mn-gallery-filter');
+    filters.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var selected = btn.getAttribute('data-filter');
+
+        filters.forEach(function(f) {
+          f.classList.remove('mn-gallery-filter--active');
+        });
+        btn.classList.add('mn-gallery-filter--active');
+
+        var items = grid.querySelectorAll('.mn-gallery-item');
+        items.forEach(function(item) {
+          if (selected === 'all' || item.getAttribute('data-category') === selected) {
+            item.style.display = '';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+  })();
+  </script>
+</body>
+</html>
